@@ -31,6 +31,20 @@ def test_compile_folder_skips_the_saved_posting(tmp_path, monkeypatch):
     assert seen == ["CV.md"]
 
 
+def test_build_html_links_bare_addresses():
+    md = (
+        '<p class="cv-contact">alex.rivera@example.com · github.com/alexrivera · '
+        "linkedin.com/in/alex-rivera</p>\n\n"
+        "Built tools in Node.js, e.g. a CLI. See [the demo](https://example.com/demo)."
+    )
+    html = build_html(md)
+    assert '<a href="mailto:alex.rivera@example.com">alex.rivera@example.com</a>' in html
+    assert '<a href="https://github.com/alexrivera">github.com/alexrivera</a>' in html
+    assert '<a href="https://linkedin.com/in/alex-rivera">linkedin.com/in/alex-rivera</a>' in html
+    assert "Node.js" in html and 'href="https://Node.js"' not in html
+    assert html.count('href="https://example.com/demo"') == 1
+
+
 def test_build_html_uses_a4_page_rule():
     html = build_html(LONG_CV.read_text(encoding="utf-8"))
     assert "size: A4" in html
@@ -48,7 +62,7 @@ def test_build_html_public_strips_private_spans_and_separators():
     assert "010-0142" not in html
     assert "class=\"private\"" not in html
     assert "· ·" not in html
-    assert "alex.rivera@example.com · linkedin.com/in/alexrivera" in html
+    assert "alex.rivera@example.com</a> · <a href=\"https://linkedin.com/in/alexrivera\">" in html
 
 
 def test_build_html_wraps_role_lines_in_cv_role_rows():

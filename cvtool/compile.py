@@ -37,6 +37,14 @@ _ROLE_LINE = re.compile(
     r"<p><strong>(?P<title>[^\n]+?)</strong>(?P<rest>[^<\n]*?)<em>\((?P<dates>[^)\n]+?)\)</em>\s*</p>"
 )
 _LOCAL_IMG = re.compile(r'<img[^>]*src="file:///(?P<path>[^"]+)"[^>]*>')
+# Bare emails and web addresses in text become links, so the PDF is clickable without
+# Markdown link syntax. Only common TLDs, so "Node.js" or "e.g." never turn into links.
+_TAG_OR_TEXT = re.compile(r"(<[^>]+>)")
+_EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
+_WEB = re.compile(
+    r"\b(?:https?://)?(?:[a-z0-9-]+\.)+(?:com|io|es|net|org|dev|app|de|eu|co\.uk)\b(?:/[^\s<>·|,;)\]]*[^\s<>·|,;)\].])?",
+    re.IGNORECASE,
+)
 
 
 def find_edge() -> str:
@@ -66,9 +74,39 @@ def _wrap_roles(html: str) -> str:
     return _ROLE_LINE.sub(repl, html)
 
 
+def _link_text(text: str) -> str:
+    def web(m: re.Match[str]) -> str:
+        url = m.group(0)
+        href = url if url.lower().startswith("http") else "https://" + url
+        return f'<a href="{href}">{url}</a>'
+
+    out, last = [], 0
+    for m in _EMAIL.finditer(text):
+        out.append(_WEB.sub(web, text[last:m.start()]))
+        out.append(f'<a href="mailto:{m.group(0)}">{m.group(0)}</a>')
+        last = m.end()
+    out.append(_WEB.sub(web, text[last:]))
+    return "".join(out)
+
+
+def _autolink(html: str) -> str:
+    """Link bare emails and web addresses outside existing links and tag attributes."""
+    parts, in_link = [], 0
+    for chunk in _TAG_OR_TEXT.split(html):
+        if chunk.startswith("<"):
+            if re.match(r"<a[\s>]", chunk, re.IGNORECASE):
+                in_link += 1
+            elif chunk.lower().startswith("</a"):
+                in_link = max(0, in_link - 1)
+            parts.append(chunk)
+        else:
+            parts.append(chunk if in_link else _link_text(chunk))
+    return "".join(parts)
+
+
 def build_html(md_text: str, *, public: bool = False) -> str:
     body = markdown.markdown(md_text, extensions=["extra", "sane_lists"])
-    body = _wrap_roles(body)
+    body = _autolink(_wrap_roles(body))
     if public:
         body = _strip_private(body)
     css = CSS_TEMPLATE.read_text(encoding="utf-8")
