@@ -8,7 +8,7 @@ A blank, commented copy lives at `<cvkit>/templates/candidate_profile_template.m
 
 | # | Heading | Holds |
 |---|---|---|
-| 1 | `## Identity` | Name, location, email, phone, links, citizenship, photo path. The phone goes in a `<span class="private">` in every generated header. |
+| 1 | `## Identity` | Name, location, email, phone, links (LinkedIn, GitHub, and `portfolio:` for the hub URL, which the CV header and LinkedIn use), citizenship, photo path. The phone goes in a `<span class="private">` in every generated header. |
 | 2 | `## Positioning profiles` | One `### <Family>` per role family you apply to (e.g. Backend, Platform, Engineering Management, plus `### General` for the generic CV). Each has: `headline`, a 50–70 word `summary`, `flagship skill`, `leading proof points` (three, by number from section 3), `photo` (default per region or always/never), `metrics` (how many numbers, see Preferences). |
 | 3 | `## Proof points` | A ranked list of the strongest, verifiable claims. Each line: `N. <claim> — evidence: <what proves it> — year: <YYYY> — serves: <families>`. The summary's first sentence and bullets 1–3 of the main role may only use claims from here. |
 | 4 | `## Experience` | `### <Title> \| <Company> \| <Mon YYYY – Mon YYYY> \| <City, Country>`, then: `context` (two lines on the company and your scope), `responsibilities`, `systems built`, `verified metrics` (each: value, what it measured, how it was confirmed, date confirmed), `team` (size, whether you hired, who you reported to). Gaps in employment get their own entry (e.g. `### Independent Developer`) rather than silence. |

@@ -54,13 +54,13 @@ Write the header as raw HTML, never as Markdown, so the compiler can lay it out 
 <div class="cv-header">
   <div class="cv-header-text">
     <h1>First Last</h1>
-    <p class="cv-contact">City, Country · email@example.com · <span class="private">+00 000 000 000 · </span>linkedin.com/in/handle · github.com/handle</p>
+    <p class="cv-contact">City, Country · email@example.com · <span class="private">+00 000 000 000 · </span>linkedin.com/in/handle · github.com/handle · <owner>.github.io</p>
   </div>
   <img src="file:///absolute/path/to/photo.jpg" class="profile-photo" />  <!-- only when E says include -->
 </div>
 ```
 
-The phone and its trailing separator sit inside `span.private`. The cover letter uses the same header without the photo and repeats email and phone in the sign-off, phone again inside `span.private`.
+The phone and its trailing separator sit inside `span.private`. The portfolio hub URL from `## Identity` (`portfolio:`, for example `https://<owner>.github.io/`, shown without the scheme) is the last item of the public contact line, after the LinkedIn and GitHub handles, and is never inside `span.private`. Omit it when the profile has no `portfolio:` line. The cover letter uses the same header without the photo and repeats email, the portfolio URL and phone in the sign-off, phone again inside `span.private`.
 
 Role lines must follow this exact shape so the template can right-align the dates:
 

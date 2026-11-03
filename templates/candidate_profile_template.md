@@ -12,6 +12,7 @@
 - phone: +1 (555) 010-0142   <!-- only ever rendered inside <span class="private"> -->
 - linkedin: linkedin.com/in/alexrivera
 - github: github.com/alexrivera
+- portfolio: alexrivera.github.io   <!-- portfolio hub, if you have one; shown on CVs and as the LinkedIn website -->
 - citizenship: US
 - photo: _private/photo.jpg   <!-- optional; regional rules decide whether it is used -->
 

@@ -30,4 +30,4 @@ last pasted: YYYY-MM-DD
 - open to work: <off | recruiters only | public frame>
 - phone visible: <no>
 - email visible to: <connections | everyone | nobody>
-- website: <url>
+- website: <portfolio hub URL from ## Identity, or none>
