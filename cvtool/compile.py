@@ -11,9 +11,11 @@ from __future__ import annotations
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import markdown
@@ -132,10 +134,11 @@ def compile_markdown(md_path: Path, pdf_path: Path, *, public: bool = False, edg
 
     html_path = pdf_path.with_suffix(".html")
     html_path.write_text(html, encoding="utf-8")
-    profile_dir = os.path.join(tempfile.gettempdir(), "edge_headless_pdf")
+    # one Edge profile per run, so compiles running in parallel do not lock each other out
+    profile_dir = tempfile.mkdtemp(prefix="edge_headless_pdf_")
     cmd = [
         edge_path,
-        "--headless",
+        "--headless=new",
         "--disable-gpu",
         "--no-pdf-header-footer",
         f"--user-data-dir={profile_dir}",
@@ -144,9 +147,17 @@ def compile_markdown(md_path: Path, pdf_path: Path, *, public: bool = False, edg
     ]
     try:
         subprocess.run(cmd, check=True, timeout=45, capture_output=True)
+        # Edge can return before the PDF is written, and deleting the HTML or the profile
+        # now would cut it short, so wait for the file before cleaning up
+        for _ in range(60):
+            if pdf_path.exists():
+                time.sleep(0.3)
+                break
+            time.sleep(0.25)
     finally:
         if html_path.exists():
             html_path.unlink()
+        shutil.rmtree(profile_dir, ignore_errors=True)
     if not pdf_path.exists():
         raise RuntimeError(f"Edge produced no PDF for {md_path}")
     return pdf_path
@@ -157,8 +168,9 @@ def compile_folder(folder: Path, *, force: bool = False, public: bool = False, e
     edge_path = edge_path or find_edge()
     outputs: list[Path] = []
     for md_path in sorted(folder.glob("*.md")):
-        if md_path.name.lower() == "jd.md":
-            # the saved posting carries the fit check; it is a record, not a document to send
+        name = md_path.name.lower()
+        if name == "jd.md" or name.startswith("jd_"):
+            # saved postings (JD.md and dated copies like JD_2026-10-26.md) are records, not documents to send
             continue
         suffix = "_public.pdf" if public else ".pdf"
         pdf_path = md_path.with_name(md_path.stem + suffix)

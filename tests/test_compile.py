@@ -24,6 +24,7 @@ needs_edge = pytest.mark.skipif(not _edge_available(), reason="Microsoft Edge no
 
 def test_compile_folder_skips_the_saved_posting(tmp_path, monkeypatch):
     (tmp_path / "JD.md").write_text("# Acme: Engineer\n", encoding="utf-8")
+    (tmp_path / "JD_2026-10-26.md").write_text("# Acme: Engineer (old)\n", encoding="utf-8")
     (tmp_path / "CV.md").write_text("# Alex Rivera\n", encoding="utf-8")
     seen = []
     monkeypatch.setattr(compile_mod, "compile_markdown", lambda md, pdf, **kw: seen.append(md.name) or pdf)
