@@ -25,7 +25,7 @@ python <cvkit>/privacy_check.py --paths <site folder>
 grep -riE "proven|cutting-edge|seamless|pioneering|high-performance|passionate|world-class" <site folder>/*.html <site folder>/*.js
 ```
 
-Serve the folder and check both themes (if the hub has them) at 375 px and 1280 px: no horizontal overflow, cards load their images, modals open and close with Escape.
+Serve the folder and check both themes (if the hub has them) at 320, 375, 390 and 430 px and at 1280 px (phone rules in [phone.md](phone.md)): no horizontal overflow, cards load their images, modals open and close with Escape.
 
 ## `publish`
 

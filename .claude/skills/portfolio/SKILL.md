@@ -48,6 +48,10 @@ Run `python <skill>/scripts/portfolio_tool.py detect` in the repo. It answers `h
 
 Plain sentences, specific facts, no marketing words. The banned list in the cv-builder skill's `02-humanization-checklist.md` (in `<cvkit>/.claude/skills/cv-builder/`) applies here too. Say "built solo with AI coding agents" once per project, on its tech page, naming the agents the repo actually uses; the author wants that visible, and it is true. Any figure (players, zones, tests, fps) must appear in a repo document; cite the file in an HTML comment next to it.
 
+## Phone layout
+
+Every page gets a designed phone view and keeps its desktop view unchanged. The default is continuous scroll with sticky section chips, swipe rows and sideways-scrolling tables, using `<skill>/assets/phone.js`. A topic pager (one topic per screen, swipe between topics) exists as an option, but use it only when the owner asks for it. Rules, hooks and tests are in [references/phone.md](references/phone.md).
+
 ## Approval model
 
 Mechanical steps run without asking: detecting the role, parsing the remote, validating manifests, discovering projects, resizing previews, running the checks and the privacy scan. Everything a reader will see is shown first and written only on a yes: the pitch, each page's copy, the blurb and tags in the manifest, which capture becomes the preview, card changes on the hub, and the `publish` commit. One question per decision, with the proposed text in it. The profile's `## Preferences` → `approval:` line may make this stricter, never looser.

@@ -20,7 +20,7 @@
     <header class="navbar">
         <div class="nav-container">
             <a href="#top" class="nav-logo"><span>&lt;</span>cvkit<span> /&gt;</span></a>
-            <nav class="nav-links" aria-label="Sections">
+            <nav class="nav-links" aria-label="Sections" data-section-nav>
                 <a href="#kit">The kit</a>
                 <a href="#why">Rules</a>
                 <a href="#cv-builder">CVs</a>
@@ -30,7 +30,7 @@
                 <a href="#run">Run it</a>
                 <a href="#limits">Limits</a>
             </nav>
-            <a class="btn btn-secondary" href="https://github.com/mtejedorg/cvkit" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-secondary nav-gh" href="https://github.com/mtejedorg/cvkit" target="_blank" rel="noopener" aria-label="cvkit on GitHub">GitHub ↗</a>
         </div>
     </header>
 
@@ -61,7 +61,7 @@
                     <h2 class="section-title">Three skills, one rule</h2>
                     <p class="section-lead">Open Claude Code in the repo and say what you need. The skill that matches takes over, reads its source (your profile, or the project repo), and shows you the text before anything is sent, pasted or published.</p>
                 </div>
-                <div class="grid">
+                <div class="grid" data-swipe>
                     <article class="glass-card card">
                         <div class="card-icon" aria-hidden="true">CV</div>
                         <h3>cv-builder: build CVs and cover letters</h3>
@@ -91,7 +91,7 @@
                     <h2 class="section-title">Six rules the whole kit is built around</h2>
                     <p class="section-lead">AI-written applications tend to fail in two ways: they invent things, and they sound like every other AI-written application. Each rule below targets one of those failures, or the checks that catch them. cv-builder follows all six. linkedin applies all but the PDF checks to its sections and posts. portfolio applies the ones that fit (no invention, human tone, checked output) to the repo's own documents.</p>
                 </div>
-                <div class="grid grid-5">
+                <div class="grid grid-5" data-swipe>
                     <article class="glass-card card">
                         <div class="card-icon" aria-hidden="true">01</div>
                         <h3>No hallucination</h3>
@@ -164,7 +164,7 @@
                     <h2 class="section-title">Draft, humanize, review, score, compile, verify</h2>
                     <p class="section-lead">The CV skill runs these phases in order. The red and green tags mark where it stops for you or checks itself.</p>
                 </div>
-                <ol class="steps">
+                <ol class="steps" data-swipe>
                     <li class="step">
                         <span class="step-num">0</span>
                         <div class="glass-card step-card">
@@ -383,7 +383,7 @@
                     <h2 class="section-title">A LinkedIn profile that says what your profile can prove</h2>
                     <p class="section-lead">LinkedIn has no write API for a personal profile, so the skill works through the browser and produces paste-ready text, section by section, each within the platform's limit. A record of what is live means the next change starts from the truth.</p>
                 </div>
-                <div class="grid">
+                <div class="grid" data-swipe>
                     <article class="glass-card card">
                         <h3>audit</h3>
                         <p>Compares the live profile with your fact file. Flags any claim the profile doesn't back, numbers that aren't verified metrics, stock phrases, sections over their limit and missing proof points. Then the reviewer personas read it.</p>
@@ -446,7 +446,7 @@
                     <h2 class="section-title">A panel of readers sees it before you do</h2>
                     <p class="section-lead">Every skill puts its output in front of reviewers who read as the people it is written for. Three ship with the kit, and you can add the ones that matter most to you.</p>
                 </div>
-                <div class="grid">
+                <div class="grid" data-swipe>
                     <article class="glass-card card">
                         <h3>Recruiter screener</h3>
                         <p>Spends under a minute per CV across dozens of open roles and decides whether it goes to the hiring manager. Reviews CVs, letters, LinkedIn and sites.</p>
@@ -511,5 +511,6 @@
         </div>
     </footer>
 
+<script src="phone.js" defer></script>
 </body>
 </html>
