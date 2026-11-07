@@ -1,0 +1,40 @@
+/* OPTIONAL topic pager styles (pairs with topics.js; see references/phone.md). Not the default.
+   Append to the site's style.css only on sites whose owner asked for the pager. Colours come from
+   the --topic-* variables; set them to the site's own tokens in :root, the fallbacks are neutral. */
+.topic-next, .topic-sub, .topic-status { display: none; }
+@media (max-width: 720px) {
+  .topics-on .topic-head {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40;
+    margin: 18px -16px 0;
+    background: var(--topic-bar-bg, rgba(16, 16, 20, 0.96));
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--topic-rule, rgba(255, 255, 255, 0.12));
+  }
+  /* The chip row sits inside the sticky head, so it must not be sticky itself */
+  .topics-on .topic-head .toc,
+  .topics-on .topic-head [data-section-nav] { position: static; margin: 0; border-bottom: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: 6px; }
+  .topics-on .topic-status { display: flex; align-items: center; gap: 10px; padding: 0 16px 8px; font-size: 0.8rem; color: var(--topic-dim, #a8a8b3); position: relative; }
+  .topics-on .topic-count { font-weight: 700; color: var(--topic-text, #f2f2f5); }
+  .topics-on .topic-hint { margin-left: auto; color: var(--topic-mute, #8a8a96); letter-spacing: 0.05em; }
+  .topics-on .topic-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--topic-track, rgba(255, 255, 255, 0.12)); }
+  .topics-on .topic-progress b { display: block; height: 100%; width: 0; background: var(--topic-accent, #6ea8fe); transition: width 0.15s linear; }
+
+  .topics-on main > section[id] { padding-top: 20px; min-height: calc(100vh - 160px); }
+  .topics-on main > section[hidden] { display: none; }
+  .topics-on .slide-l { animation: topic-in-l 0.22s ease-out; }
+  .topics-on .slide-r { animation: topic-in-r 0.22s ease-out; }
+  @keyframes topic-in-l { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes topic-in-r { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+  .topics-on .topic-sub { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+  .topics-on .topic-sub a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px dashed var(--topic-rule, rgba(255, 255, 255, 0.2)); border-radius: 10px; font-size: 0.85rem; text-decoration: none; color: var(--topic-dim, #a8a8b3); }
+  .topics-on .topic-next { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 28px 0 8px; }
+  .topics-on .topic-next a { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 10px 14px; border: 1px solid var(--topic-rule, rgba(255, 255, 255, 0.2)); border-radius: 12px; text-decoration: none; color: var(--topic-text, #f2f2f5); font-weight: 700; background: var(--topic-card-bg, rgba(255, 255, 255, 0.04)); }
+  .topics-on .topic-next a small { font-weight: 500; font-size: 0.75rem; color: var(--topic-mute, #8a8a96); text-transform: uppercase; letter-spacing: 0.08em; }
+  .topics-on .topic-next .tn-next { text-align: right; grid-column: 2; border-color: var(--topic-accent, #6ea8fe); }
+  .topics-on .topic-next .tn-prev { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topics-on .slide-l, .topics-on .slide-r { animation: none; }
+  .topics-on .topic-progress b { transition: none; }
+}

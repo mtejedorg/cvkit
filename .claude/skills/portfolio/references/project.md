@@ -18,6 +18,7 @@ Sources, in this order: `README.md`, then anything under `docs/` that reads as a
 - **mechanics.html**: how it plays or how it is used. Loop, controls, classes or enemies, progression, rules. Written from the design document; where the document gives a number, cite the file in an HTML comment.
 - **tech.html**: engine or stack, architecture, the systems that took real engineering (networking, combat, rendering, persistence), tooling and testing, and one short paragraph on the AI-assisted workflow naming the agents the repo uses.
 - Shared header and footer. Mobile-first CSS, no external JavaScript frameworks, no trackers, fonts self-hosted or system. The project may have its own look; it does not need to match the hub.
+- Phone layout per [phone.md](phone.md): continuous scroll with section chips by default (copy `../assets/phone.js`); the topic pager only if the owner asks for it.
 - Pick captures: at least the main menu or landing state, something mid-use, one secondary screen, and the single strongest frame for the preview. Run `portfolio_tool.py preview <capture> docs/site/assets/preview.jpg`.
 - Rewrite `portfolio.json` (blurb ≤ 45 words, ≤ 5 tags, today's date) and run `check`.
 
@@ -29,7 +30,7 @@ python <cvkit>/privacy_check.py --paths docs/site        # if a patterns file ex
 grep -riE "proven|cutting-edge|seamless|pioneering|high-performance|passionate|world-class|state-of-the-art" docs/site/*.html
 ```
 
-Serve `docs/site/` locally and look at all three pages at 375 px and 1280 px: no horizontal overflow, every link resolves, every image loads.
+Serve `docs/site/` locally and look at all three pages at 320, 375, 390 and 430 px and at 1280 px: no horizontal overflow, every link resolves, every image loads. The phone checks are in [phone.md](phone.md#check-both-layouts).
 
 ## What not to do
 
