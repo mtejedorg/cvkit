@@ -58,7 +58,7 @@ What they over- or under-weight, so the panel can discount it. "Discounts XR exp
    - **Three concrete edits** (which line, what change).
 3. The drafter collects the answers into a table: persona × finding. Findings that two or more personas share become edits. Findings from one persona are applied when they cost nothing to the others, otherwise reported to the user as a trade-off. An edit never changes a fact; a persona asking for a claim the profile lacks turns into a Phase 1 question.
 4. After the edits, re-run the humanization checklist on the changed lines.
-5. The report to the user lists the panel, the table, what was applied and what was left as a trade-off.
+5. The report to the user lists the panel, the table, what was applied and what was left as a trade-off. Present it as a review page (the `/review-site` skill), not as chat text: one decision per proposed edit, grouped by how many readers agreed (consensus, shared, one reader), each with a recommended option and a Later choice; a keep list of what readers trusted; and a list of what readers asked for that the profile cannot back. Apply nothing until the user answers. On a new round, republish to the same page URL and keep the previous data file.
 
 ## Creating a persona (`create persona`)
 
