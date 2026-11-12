@@ -16,7 +16,7 @@ python <cvkit>/compile_all_pdfs.py "<Folder>" --public   # only the phone-less *
 python <cvkit>/compile_all_pdfs.py                       # every folder, only stale PDFs
 ```
 
-Never run a blanket rebuild to fix one application; target the folder. A saved `JD.md` is skipped: it holds the fit check, not a document to send.
+Never run a blanket rebuild to fix one application; target the folder. Records are skipped by name: a saved `JD.md` (it holds the fit check), a `PANEL_*.md` panel report and a `README.md` note, with their dated copies. The list is `NOT_DOCUMENTS` in `<cvkit>/cvtool/compile.py`.
 
 ## Verification (run every time, before presenting output)
 

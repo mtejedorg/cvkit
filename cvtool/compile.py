@@ -163,14 +163,23 @@ def compile_markdown(md_path: Path, pdf_path: Path, *, public: bool = False, edg
     return pdf_path
 
 
+# Markdown files that live in an application folder but are records, not documents to send.
+# Each name also covers dated or numbered copies: JD_2026-10-26.md, PANEL_2026-10-28.md.
+NOT_DOCUMENTS = ("jd", "panel", "readme")
+
+
+def is_record(filename: str) -> bool:
+    """True for a saved posting, a panel report or a folder note: never compiled to PDF."""
+    stem = Path(filename).stem.lower()
+    return any(stem == name or stem.startswith((name + "_", name + "-", name + " ")) for name in NOT_DOCUMENTS)
+
+
 def compile_folder(folder: Path, *, force: bool = False, public: bool = False, edge_path: str | None = None) -> list[Path]:
     folder = Path(folder)
     edge_path = edge_path or find_edge()
     outputs: list[Path] = []
     for md_path in sorted(folder.glob("*.md")):
-        name = md_path.name.lower()
-        if name == "jd.md" or name.startswith("jd_"):
-            # saved postings (JD.md and dated copies like JD_2026-10-26.md) are records, not documents to send
+        if is_record(md_path.name):
             continue
         suffix = "_public.pdf" if public else ".pdf"
         pdf_path = md_path.with_name(md_path.stem + suffix)
