@@ -59,6 +59,7 @@ Phase 1, before drafting. It answers "should this application go out, and what w
 | Language | language the posting requires against the profile's levels |
 | Mandatory credential or title | anything the posting treats as required (a named discipline, a degree, a licence) |
 | Engagement type | employee, contract or freelance, direct hire, against the profile's stated preference; a marketplace or agency posting has no client yet, so rate what the posting says about how the work is offered |
+| Core requirement | the three highest-ranked must-haves against `## Not claimable`; one of them listed there is a `block` |
 
 Verdict: **strong** (all `ok`, at most one `risk`), **workable** (two or more `risk`, no `block`), **unlikely** (any `block`, or three or more `risk`). On `unlikely` the skill states the reasons and asks whether to continue. The verdict is a prediction about the screen, not a verdict on the candidate, and it never changes what the CV may claim.
 
@@ -66,15 +67,15 @@ Verdict: **strong** (all `ok`, at most one `risk`), **workable** (two or more `r
 
 Two pass/fail gates come first. Failing either means fix and re-run; there is no partial credit.
 
-- **Format gate:** single linear column, standard headings, no tables or text in images, header per `01` section G, section order per `01` section A, skills after experience, length within budget. The compiled PDFs must then pass `<cvkit>/verify_pdf.py` in Phase 6 (page caps, text layer, order, contact details); a failure there reopens this gate.
+- **Format gate:** `python <cvkit>/lint_cv.py "<Folder>"` is clean (length budget, banned phrases, lists, meta text); single linear column, standard headings, no tables or text in images, header per `01` section G, section order per `01` section A, skills after experience, length within budget. The compiled PDFs must then pass `<cvkit>/verify_pdf.py` in Phase 6 (page caps, text layer, order, contact details); a failure there reopens this gate.
 - **Truth gate:** every claim and every number is in the profile (`verified metrics` for numbers). One claim the profile does not back, or an assumption made without asking, fails the gate: return to Phase 1 and ask.
 
-Then score the final Markdown 0–100. Evidence is half the score because rejection emails say the experience was not close enough, never that a keyword was missing.
+Then score the final Markdown 0–100 with `python <cvkit>/score_cv.py "<Folder>"`. The script reads the must-have lines of `JD.md` (shape in `<cvkit>/templates/JD_template.md`) and the CV, so the number is computed, not estimated; a part `JD.md` has no data for is printed as not computed and left out of the total. Evidence is half the score because rejection emails say the experience was not close enough, never that a keyword was missing.
 
-- **Evidence coverage (50):** take the ranked must-haves from Phase 1. Give each a weight (must-have 2, preference 1). A must-have earns its weight when the profile backs it at `production` or `working` depth, or when the user confirmed it in this run, and the CV shows it with evidence (a bullet, project or proof point), not only a keyword. Score = 50 × earned weight ÷ total weight. List the uncovered must-haves by name.
-- **Placement (20):** the three leading proof points appear in the summary and in bullets 1–3 of the main role (12); covered must-haves sit in the top half of page 1 (8).
-- **Content quality (15):** bullets follow the formula, metrics follow `## Preferences`, the humanization checklist passes, and the cover letter's opening carries a leading proof point.
-- **Keyword match (15):** JD terms the profile genuinely supports use the posting's wording; gaps are acknowledged, never stuffed.
+- **Evidence coverage (50):** take the ranked must-haves from Phase 1. Give each a weight (must-have 2, preference 1). A must-have earns its weight when the profile backs it at `production` or `working` depth (`profile:`), or when the user confirmed it in this run (`confirmed:`), and the CV shows it with evidence (a bullet, project or proof point), not only a keyword: its `cv:` phrase must be found in the CV. Score = 50 × earned weight ÷ total weight. List the uncovered must-haves by name.
+- **Placement (20):** the three leading proof points (the `Proof points:` line) appear in the summary or in bullets 1–3 of the main role (12); the `cv:` phrases of covered must-haves sit in the summary or the main role block (8).
+- **Content quality (15):** three points off per issue `lint_cv.py` reports on the CV and the letter. Whether bullets follow the formula and the letter's opening carries a leading proof point is the reviewer's call, outside the number.
+- **Keyword match (15):** the share of backed must-haves whose `term:` (the posting's wording) appears in the CV; gaps are acknowledged, never stuffed.
 
 Report together: gates (pass/fail each), score with the four-line breakdown, uncovered must-haves, and the fit verdict with its reasons. A high score with an `unlikely` fit is a normal outcome and the report should say so.
 

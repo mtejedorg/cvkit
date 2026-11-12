@@ -18,11 +18,11 @@ Periods without an employer are never left as an unexplained gap, but where they
 
 | Document | Limit | Inside it |
 |---|---|---|
-| CV | 2 A4 pages (`--max-pages 2`) | Summary 50–70 words. Main role 5–7 bullets, each ≤ 30 words. Older roles 1–3 bullets. Projects 2–3 bullets each. Skills ≤ 7 rows. Education ≤ 2 lines per degree. |
-| Cover letter | 1 page, ≤ 320 words | Subject line, greeting, 3 short paragraphs, sign-off with contact line. |
+| CV | 2 A4 pages (`--max-pages 2`) | Summary 50–70 words. Main role 5–7 bullets. Every bullet ≤ 35 words. Older roles 1–3 bullets. Projects 2–3 bullets each. Skills ≤ 7 rows. Education ≤ 2 lines per degree. |
+| Cover letter | 1 page, ≤ 380 words (subject and sign-off included) | Subject line, greeting, 3 short paragraphs, sign-off with contact line. |
 | Project portfolio | 3 A4 pages | 2–4 projects per role, 2–3 bullets each, years on every project. |
 
-When content exceeds the budget, cut the weakest bullet, not the margins.
+When content exceeds the budget, cut the weakest bullet, not the margins. `python <cvkit>/lint_cv.py "<Folder>"` checks the CV and letter numbers in this table.
 
 ## C. "ASK BEFORE LYING"
 

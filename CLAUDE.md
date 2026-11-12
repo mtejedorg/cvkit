@@ -65,6 +65,8 @@ cvkit/
 ├── docs/superpowers/specs/      # design notes
 ├── compile_all_pdfs.py          # CLI: Markdown -> A4 PDF (+ --public)
 ├── verify_pdf.py                # CLI: page caps, text layer, order, forbidden text
+├── lint_cv.py                   # CLI: length budget and wording rules on the Markdown
+├── score_cv.py                  # CLI: 0–100 score computed from JD.md and the CV
 ├── privacy_check.py             # CLI: no personal data in tracked files
 ├── compile_pdfs.ps1 / .bat      # interactive compile launcher (Windows)
 ├── cvkit.config.example.json
@@ -85,6 +87,8 @@ python compile_all_pdfs.py "<Folder>" --public        # writes only the *_public
 python verify_pdf.py "<pdf>" --max-pages 2 --contains "<name>" --contains "<email>" \
   --order "Professional Summary" --order "Professional Experience" --order "Core Competencies" --order "Education"
 python verify_pdf.py "<pdf>_public.pdf" --forbids "<phone digits>"
+python lint_cv.py "<Folder>"                          # summary 50–70 words, ≤ 7 bullets of ≤ 35 words, letter ≤ 380 words, banned phrases
+python score_cv.py "<Folder>"                         # evidence, placement, content and keywords from JD.md and the CV
 ```
 
 The CV header must follow the HTML convention in [01-structure-and-style.md](.claude/skills/cv-builder/01-structure-and-style.md) (section G): the phone number sits inside `<span class="private">`, which is what `--public` removes.

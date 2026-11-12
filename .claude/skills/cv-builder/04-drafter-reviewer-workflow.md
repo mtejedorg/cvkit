@@ -18,7 +18,7 @@ Ask for a structured critique with these headings:
 1. **Missed keywords.** JD terms the profile supports that the draft did not surface, with the profile line that supports each.
 2. **Proof-point placement.** Are the three proof points in the summary and bullets 1–3? Is anything stronger buried lower?
 3. **Weak or generic framing.** True claims stated vaguely when the profile holds a more specific version.
-4. **Length and density.** Anything over budget; bullets over 30 words; more numbers than the profile's `metrics:` preference allows.
+4. **Length and density.** Anything over budget; bullets over 35 words; more numbers than the profile's `metrics:` preference allows.
 5. **Residual AI tells.** Anything the humanization checklist would flag.
 6. **Consistency.** The same fact phrased two ways across CV, letter and portfolio.
 
