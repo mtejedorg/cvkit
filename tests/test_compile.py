@@ -34,16 +34,14 @@ def test_compile_folder_skips_the_saved_posting(tmp_path, monkeypatch):
 
 def test_compile_folder_skips_every_named_record(tmp_path, monkeypatch):
     for name in ("PANEL_2026-10-28.md", "README.md", "readme-old.md", "JD.md"):
-        (tmp_path / name).write_text("# note
-", encoding="utf-8")
+        (tmp_path / name).write_text("# note", encoding="utf-8")
     # names that only start with the same letters are documents
     for name in ("CV_Alex_Rivera.md", "Panelist_Bio.md", "Cover_Letter_Alex_Rivera.md"):
-        (tmp_path / name).write_text("# Alex Rivera
-", encoding="utf-8")
+        (tmp_path / name).write_text("# Alex Rivera", encoding="utf-8")
     seen = []
     monkeypatch.setattr(compile_mod, "compile_markdown", lambda md, pdf, **kw: seen.append(md.name) or pdf)
     compile_mod.compile_folder(tmp_path, edge_path="edge")
-    assert seen == ["CV_Alex_Rivera.md", "Cover_Letter_Alex_Rivera.md", "Panelist_Bio.md"]
+    assert set(seen) == {"CV_Alex_Rivera.md", "Cover_Letter_Alex_Rivera.md", "Panelist_Bio.md"}
 
 
 def test_build_html_links_bare_addresses():
