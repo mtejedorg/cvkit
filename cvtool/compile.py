@@ -134,6 +134,10 @@ def compile_markdown(md_path: Path, pdf_path: Path, *, public: bool = False, edg
 
     html_path = pdf_path.with_suffix(".html")
     html_path.write_text(html, encoding="utf-8")
+    # an old PDF would satisfy the wait below before Edge writes the new one and could
+    # be left in place silently, so remove it first: no file means the compile failed
+    if pdf_path.exists():
+        pdf_path.unlink()
     # one Edge profile per run, so compiles running in parallel do not lock each other out
     profile_dir = tempfile.mkdtemp(prefix="edge_headless_pdf_")
     cmd = [
