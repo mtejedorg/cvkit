@@ -13,7 +13,7 @@ LinkedIn has no write API for a personal profile, so this skill produces **paste
 2. **Lead with the strongest proof.** The headline and the first two lines of About carry the top proof points of the `### General` positioning profile, because LinkedIn shows one profile to every audience. The user may pick another positioning profile for a specific push.
 3. **Written for people.** The humanization checklist in the cv-builder skill (`02-humanization-checklist.md`) applies to every section, post and message. First person, plain sentences, one idea per paragraph.
 
-Limits, section rules and post patterns are in [references/sections.md](references/sections.md) and [references/posts.md](references/posts.md). Read the one you need.
+Limits, section rules and post patterns are in [references/sections.md](references/sections.md) and [references/posts.md](references/posts.md); job-alert design is in [references/job-alerts.md](references/job-alerts.md). Read the one you need.
 
 ## Requires the cvkit repo
 
@@ -50,6 +50,7 @@ If the browser pane is unavailable, fall back to a LinkedIn data export (Setting
 - **sync**: rewrite the sections that `audit` flagged (or all, on request) within limits, from the chosen positioning profile. Each section goes to its own file with a character count line at the top. `CHANGES.md` lists old and new per section. Ask before touching a section the user wrote in a voice they like; the profile owner's phrasing beats the skill's.
 - **post**: draft a post from a source the user names: a project manifest (`portfolio.json`), a repo README, a CV folder, an event. Three variants with different hooks, each with its character count, a suggested real image (a capture, never generated), and the facts it relies on with their source. See `references/posts.md`.
 - **message**: a reply to a recruiter, a connection note, a follow-up after applying, or a thank-you after an interview. Short, specific, one ask. The connection note respects the 300-character cap. Never includes the phone number unless the user says to.
+- **alerts**: design LinkedIn job alerts from evidence: the positioning profiles, the location and permit rules, and what the current alerts actually delivered (fit verdicts grouped by cause). Propose one alert per role family and location with correct Boolean syntax, then, only when the user asks, create them and delete the replaced ones in the browser and record the live set in `live.md`. Method, URL parameters and known LinkedIn quirks are in [references/job-alerts.md](references/job-alerts.md).
 - **settings**: recommend the open-to-work visibility, the contact-info exposure and the featured items from the profile's `## Languages and mobility` and `## Preferences` (phone off, email to connections only, a public generic CV only if a `_public.pdf` exists). Output a checklist for the user to click through.
 
 ## Workflow for `sync` and `post`
