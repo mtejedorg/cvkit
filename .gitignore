@@ -18,3 +18,4 @@ __pycache__/
 
 # Personal Claude Code rules for this clone
 /CLAUDE.local.md
+graphify-out/

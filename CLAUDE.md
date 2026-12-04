@@ -126,3 +126,10 @@ Each skill has test cases under `evals/<case>/` (a prompt, an expected outcome, 
 ## References
 
 - [ai-job-search](https://github.com/MadsLorentzen/ai-job-search) by Mads Lorentzen: the drafter/reviewer pattern and the PDF/ATS verification idea this skill adapts.
+
+## Housekeeping
+- MemPalace: enabled, wing `cvkit`
+- graphify: enabled
+- Backlog: enabled, `<workspace>/BACKLOG.md`
+- Test command: python -m pytest -q
+- Last housekeeping: 2f27a80 (2026-12-04)
