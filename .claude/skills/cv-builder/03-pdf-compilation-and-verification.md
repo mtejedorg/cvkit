@@ -4,15 +4,18 @@
 
 `<cvkit>/compile_all_pdfs.py` (`<cvkit>` is defined in `SKILL.md`) converts every `.md` in `<workspace>/_generated/<Folder>/` to PDF:
 
-1. Markdown → HTML with the `markdown` library, wrapped in `templates/cv_a4.html` + `templates/cv_a4.css` (Inter, one linear column, A4 pages with 16 mm × 18 mm margins). Role lines become a flex row with right-aligned dates; the DOM order stays linear, so parsers read title, company, dates in sequence.
+1. Markdown → HTML with the `markdown` library, wrapped in `templates/cv_a4.html` + `templates/cv_a4.css` (Inter, one linear column, A4 pages with 16 mm × 18 mm margins). Inter ships in `templates/fonts/` (SIL OFL 1.1), so the PDF embeds real font subsets and the compile needs no network. Role lines become a flex row with right-aligned dates; the DOM order stays linear, so parsers read title, company, dates in sequence.
 2. Headless Microsoft Edge prints real A4 pages. CSS break rules keep a role title with its first bullets and a heading with its section.
-3. `--public` writes only `<name>_public.pdf`, with every `<span class="private">` removed (the phone), and leaves the normal PDFs alone. One Markdown source, two PDFs: run the compile twice, once without and once with the flag.
+3. After Edge writes the PDF, its title is set to the file name in plain words (`CV_Alex_Rivera.md` → "CV Alex Rivera") and its author to the name in the document's `<h1>`.
+4. `--lang <tag>` sets the document language (the HTML `lang` and the PDF's language tag), default `en`. Pass the output language chosen in Phase 1 (`es` for a Spanish CV), so screen readers and parsers read the right language.
+5. `--public` writes only `<name>_public.pdf`, with every `<span class="private">` removed (the phone), and leaves the normal PDFs alone. One Markdown source, two PDFs: run the compile twice, once without and once with the flag.
 
 Edge is found at the standard install paths or through `EDGE_PATH`. The workspace comes from `CV_WORKSPACE`, then `cvkit.config.json`, then the repo itself.
 
 ```bash
 python <cvkit>/compile_all_pdfs.py "<Folder>"            # this folder, all .md files
 python <cvkit>/compile_all_pdfs.py "<Folder>" --public   # only the phone-less *_public.pdf files
+python <cvkit>/compile_all_pdfs.py "<Folder>" --lang es  # a Spanish package: lang tag es
 python <cvkit>/compile_all_pdfs.py                       # every folder, only stale PDFs
 ```
 

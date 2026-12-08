@@ -2,12 +2,13 @@
 """Compile the Markdown files of one application folder (or all) to A4 PDFs.
 
 Usage:
-    python compile_all_pdfs.py "<FolderName>" [--force] [--public]
+    python compile_all_pdfs.py "<FolderName>" [--force] [--public] [--lang es]
     python compile_all_pdfs.py                  # every folder, only stale PDFs
 
 Folders live in <workspace>/_generated/. The workspace is resolved from
 CV_WORKSPACE, cvkit.config.json, or this repository (see cvtool/workspace.py).
 --public writes <name>_public.pdf with every <span class="private"> removed.
+--lang sets the document language (HTML lang and the PDF's language tag), default en.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("folder", nargs="?", help='application folder name, e.g. "Acme_Corp" (or _generated/Acme_Corp)')
     parser.add_argument("--force", action="store_true", help="recompile even if the PDF is newer than the Markdown")
     parser.add_argument("--public", action="store_true", help="write *_public.pdf without private spans (phone)")
+    parser.add_argument("--lang", default="en", help="document language as a BCP 47 tag, e.g. en, es, de (default en)")
     args = parser.parse_args(argv)
 
     ws = resolve_workspace(repo_root())
@@ -48,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     total = 0
     for folder in folders:
         try:
-            total += len(compile_folder(folder, force=force, public=args.public, edge_path=edge))
+            total += len(compile_folder(folder, force=force, public=args.public, lang=args.lang, edge_path=edge))
         except Exception as exc:  # keep going with the other folders
             print(f"Error compiling {folder}: {exc}", file=sys.stderr)
     print(f"{total} PDF(s) written (workspace: {ws.root}, via {ws.source}).")

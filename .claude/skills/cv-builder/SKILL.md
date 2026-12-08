@@ -95,7 +95,7 @@ Re-read against `02-humanization-checklist.md`. Style only: no fact, number, dat
 Run the two pass/fail gates (format, truth; `lint_cv.py` must be clean for the format gate), then `python <cvkit>/score_cv.py "<Folder>"`, which computes evidence coverage, placement, content and keywords from `JD.md` and the CV per the rubric in `03-pdf-compilation-and-verification.md`. Record the number it prints, never an estimate; if it reports a part as not computed, add the missing `cv:`, `term:` or `Proof points:` data to `JD.md` and run it again. A claim the profile does not back fails the truth gate: go back to Phase 1 and ask instead of deleting it quietly. Report gates, score, breakdown and the fit verdict from Phase 1 together.
 
 ### Phase 6 — Compile and verify
-1. `python <cvkit>/compile_all_pdfs.py "<Folder>"` (A4 pages). For a phone-less variant run it again with `--public`, which writes only the `*_public.pdf` files.
+1. `python <cvkit>/compile_all_pdfs.py "<Folder>"` (A4 pages). Add `--lang <tag>` when the output language is not English (e.g. `--lang es`). For a phone-less variant run it again with `--public`, which writes only the `*_public.pdf` files.
 2. `python <cvkit>/verify_pdf.py` on each PDF with the page caps and the `--order` headings from `03-…`; for a public PDF add `--forbids "<phone>"`.
 3. Read the PDF and check it by eye against the visual checklist. `JD.md` is never compiled: it holds the fit check, and a stray `JD.pdf` in an application folder could be sent by mistake. Iterate on the Markdown, never on the PDF.
 
