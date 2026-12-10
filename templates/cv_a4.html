@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>{title}</title>
 <style>
+/* Inter is shipped in templates/fonts (SIL OFL 1.1, see OFL.txt): a local font is
+   embedded as a real font subset, a web font as Type 3, and no network is needed. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('{fonts}/Inter-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('{fonts}/Inter-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('{fonts}/Inter-Bold.woff2') format('woff2'); }
 {css}
 </style>
 </head>
