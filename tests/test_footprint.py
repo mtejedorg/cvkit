@@ -27,3 +27,18 @@ def test_diff_lists_only_what_changed():
     old = {"results": {"a": {"state": "found", "shows": "Alex Rivera"}, "b": {"state": "absent", "shows": ""}}}
     new = {"results": {"a": {"state": "found", "shows": "SomeHandle"}, "b": {"state": "absent", "shows": ""}}}
     assert footprint.diff(old, new) == ["a: found Alex Rivera -> found SomeHandle"]
+
+
+def test_links_page_covers_each_datum_and_escapes_it():
+    identity = {"names": ["Alex <Rivera>"], "emails": ["alex@example.com"],
+                "phones": ["+34 600 11 22 33"], "handles": ["somehandle"]}
+    page = footprint.links_page(identity)
+    assert "Alex &lt;Rivera&gt;" in page and "Alex <Rivera>" not in page
+    assert "alex%40example.com" in page
+    assert "600112233" in page and "600 112 233" in footprint.html.unescape(page)
+    assert "somehandle" in page
+
+
+def test_an_empty_identity_still_gives_the_removal_links():
+    assert footprint.searches({}) == []
+    assert "haveibeenpwned.com" in footprint.links_page({})

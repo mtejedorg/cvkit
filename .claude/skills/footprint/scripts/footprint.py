@@ -3,6 +3,11 @@
 
     python footprint.py scan HANDLE --out scan.json
     python footprint.py diff old.json new.json
+    python footprint.py links identity.json --out links.html
+
+`links` writes a local page of ready-made searches for real-world data (name, email,
+phone). It sends nothing: the user opens each link. identity.json is
+{"names": [], "emails": [], "phones": [], "handles": []}.
 
 Every probe answers `found`, `absent` or `unknown`. A refusal, a timeout or a page
 that cannot be told apart is `unknown`, never `absent`.
@@ -11,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import html
 import json
 import re
 import sys
@@ -110,6 +116,56 @@ def diff(old: dict, new: dict) -> list[str]:
     return changes
 
 
+ENGINES = [("Google", "https://www.google.com/search?q="), ("Bing", "https://www.bing.com/search?q="),
+           ("DuckDuckGo", "https://duckduckgo.com/?q=")]
+NAME_SITES = ["linkedin.com", "boe.es", "researchgate.net", "scribd.com", "facebook.com"]
+MANAGE = [("Breaches of an email address (type it there)", "https://haveibeenpwned.com/"),
+          ("Google: results about you, and removal requests", "https://myactivity.google.com/results-about-you"),
+          ("Official gazette search, for name and ID number (type them there)", "https://www.boe.es/buscar/boe.php"),
+          ("Spanish data protection agency: erasure rights", "https://www.aepd.es/")]
+
+
+def phone_forms(phone: str) -> list[str]:
+    """The ways a number tends to be written."""
+    digits = re.sub(r"\D", "", phone)
+    national = digits[-9:]
+    grouped = f"{national[:3]} {national[3:6]} {national[6:]}"
+    return list(dict.fromkeys([phone.strip(), national, grouped, digits]))
+
+
+def searches(identity: dict) -> list[tuple[str, str]]:
+    """(group, query) pairs. Government ID numbers are deliberately not accepted."""
+    found = []
+    for name in identity.get("names", []):
+        found.append(("Name", f'"{name}"'))
+        found += [("Name", f'"{name}" site:{site}') for site in NAME_SITES]
+        found.append(("Name", f'"{name}" filetype:pdf'))
+    found += [("Email", f'"{email}"') for email in identity.get("emails", [])]
+    for phone in identity.get("phones", []):
+        found.append(("Phone", " OR ".join(f'"{form}"' for form in phone_forms(phone))))
+    for name in identity.get("names", []):
+        found += [("Name and handle", f'"{name}" "{handle}"') for handle in identity.get("handles", [])]
+    return found
+
+
+def links_page(identity: dict) -> str:
+    rows, group = [], None
+    for heading, query in searches(identity):
+        if heading != group:
+            rows.append(f"<h2>{heading}</h2>")
+            group = heading
+        engines = " · ".join(
+            f'<a href="{base}{urllib.parse.quote_plus(query)}" rel="noreferrer" target="_blank">{engine}</a>'
+            for engine, base in ENGINES)
+        rows.append(f"<p><code>{html.escape(query)}</code><br>{engines}</p>")
+    rows.append("<h2>Check and remove</h2>")
+    rows += [f'<p><a href="{url}" rel="noreferrer" target="_blank">{label}</a></p>' for label, url in MANAGE]
+    return ('<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer">'
+            "<title>Footprint searches</title><h1>Your searches</h1>"
+            "<p>Private: this file holds your personal data. Opening a link sends that search to the engine.</p>"
+            + "".join(rows))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="footprint.py")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -119,7 +175,17 @@ def main() -> None:
     p = sub.add_parser("diff")
     p.add_argument("old")
     p.add_argument("new")
+    p = sub.add_parser("links")
+    p.add_argument("identity")
+    p.add_argument("--out", required=True)
     args = parser.parse_args()
+
+    if args.command == "links":
+        with open(args.identity, encoding="utf-8") as source, open(args.out, "w", encoding="utf-8") as page:
+            identity = json.load(source)
+            page.write(links_page(identity))
+        print(f"{len(searches(identity))} searches written to {args.out}")
+        return
 
     if args.command == "diff":
         loaded = [json.load(open(path, encoding="utf-8")) for path in (args.old, args.new)]
