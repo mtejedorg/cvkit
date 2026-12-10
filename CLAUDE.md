@@ -1,6 +1,6 @@
 # cvkit — career tooling skills
 
-Three Claude Code skills with one rule: nothing is claimed that its source does not back. cv-builder and linkedin share one private fact file about you; portfolio reads the project repo's own documents. Fork it, write your profile, point the skills at a posting, a repo or your LinkedIn page.
+Claude Code skills with one rule: nothing is claimed that its source does not back. cv-builder and linkedin share one private fact file about you; portfolio reads the project repo's own documents. Fork it, write your profile, point the skills at a posting, a repo or your LinkedIn page.
 
 ## Skills and entry points
 
@@ -9,6 +9,7 @@ Three Claude Code skills with one rule: nothing is claimed that its source does 
 | Any CV, cover-letter or job-application task | **[.claude/skills/cv-builder/SKILL.md](.claude/skills/cv-builder/SKILL.md)**: workspace resolution, JD analysis with a question for every gap, fit check and saved `JD.md`, positioning profile and proof points, drafting within a length budget, humanization, fresh-context review, format and truth gates with an evidence score, A4 PDFs with phone-less public variants, write-back to the profile and the applications log, outcomes. |
 | A portfolio site, a project page for a repo, GitHub Pages, a project card or preview | **[.claude/skills/portfolio/SKILL.md](.claude/skills/portfolio/SKILL.md)**: hub and project roles, the `portfolio.json` contract, captures, Pages workflow, discovery through the git remote and `gh`. |
 | Anything LinkedIn: headline, About, experience, skills, posts, recruiter replies, settings, job alerts | **[.claude/skills/linkedin/SKILL.md](.claude/skills/linkedin/SKILL.md)**: audit against the profile, paste-ready sections within limits, posts and messages, a record of what is live. |
+| What is public about you or one of your handles, cleaning up old accounts, checking an alias | **[.claude/skills/footprint/SKILL.md](.claude/skills/footprint/SKILL.md)**: handle scan, deeper research, ranked actions, re-check. |
 
 ## Setup
 
