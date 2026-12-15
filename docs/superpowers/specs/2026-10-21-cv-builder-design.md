@@ -1,6 +1,6 @@
 # cv-builder design notes (2026-10-21)
 
-Why the skill is shaped the way it is. Companion to `CLAUDE.md` (setup) and `.claude/skills/cv-builder/` (the rules themselves).
+Why the skill is shaped the way it is. Companion to `CLAUDE.md` (setup) and `plugins/cvkit/skills/cv-builder/` (the rules themselves).
 
 ## 1. Three principles
 

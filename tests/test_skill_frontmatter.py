@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-SKILLS = Path(__file__).resolve().parent.parent / ".claude" / "skills"
+SKILLS = Path(__file__).resolve().parent.parent / "plugins" / "cvkit" / "skills"
 SKILL_FILES = sorted(SKILLS.glob("*/SKILL.md"))
 
 

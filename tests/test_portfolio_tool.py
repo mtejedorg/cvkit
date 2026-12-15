@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / ".claude" / "skills" / "portfolio" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "plugins" / "cvkit" / "skills" / "portfolio" / "scripts"))
 import portfolio_tool as pt  # noqa: E402
 
 GOOD = {
