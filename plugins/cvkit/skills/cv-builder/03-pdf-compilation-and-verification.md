@@ -8,13 +8,13 @@
 2. Headless Microsoft Edge prints real A4 pages. CSS break rules keep a role title with its first bullets and a heading with its section.
 3. After Edge writes the PDF, its title is set to the file name in plain words (`CV_Alex_Rivera.md` → "CV Alex Rivera") and its author to the name in the document's `<h1>`.
 4. `--lang <tag>` sets the document language (the HTML `lang` and the PDF's language tag), default `en`. Pass the output language chosen in Phase 1 (`es` for a Spanish CV), so screen readers and parsers read the right language.
-5. `--public` writes only `<name>_public.pdf`, with every `<span class="private">` removed (the phone), and leaves the normal PDFs alone. One Markdown source, two PDFs: run the compile twice, once without and once with the flag.
+5. One PDF per Markdown, under the same name. `--public` builds it with every `<span class="private">` removed (the phone) and always recompiles. Use it for the `Generic*` folders, which a website offers; build a folder for a specific company without it, so the phone stays. Never build a folder both ways.
 
 Edge is found at the standard install paths or through `EDGE_PATH`. The workspace comes from `CV_WORKSPACE`, then the current directory if it contains `_private/`, then a cvkit clone's `cvkit.config.json` and root.
 
 ```bash
 python <cvkit>/compile_all_pdfs.py "<Folder>"            # this folder, all .md files
-python <cvkit>/compile_all_pdfs.py "<Folder>" --public   # only the phone-less *_public.pdf files
+python <cvkit>/compile_all_pdfs.py "Generic<…>" --public  # generic folders: no phone
 python <cvkit>/compile_all_pdfs.py "<Folder>" --lang es  # a Spanish package: lang tag es
 python <cvkit>/compile_all_pdfs.py                       # every folder, only stale PDFs
 ```
@@ -35,8 +35,8 @@ python <cvkit>/verify_pdf.py "<pdf>" --pages 1 --contains "<full name>" --contai
 # Project portfolio
 python <cvkit>/verify_pdf.py "<pdf>" --max-pages 3 --contains "<full name>"
 
-# Public variant (phone must be absent)
-python <cvkit>/verify_pdf.py "<pdf>_public.pdf" --max-pages 2 --forbids "<phone digits>"
+# Generic PDF (phone must be absent)
+python <cvkit>/verify_pdf.py "<generic pdf>" --max-pages 2 --forbids "<phone digits>"
 ```
 
 The verifier also fails on replacement characters or `(cid:*)` markers in the text layer (fonts that did not map to text).

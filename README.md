@@ -9,7 +9,7 @@ Career tooling as Claude Code skills with one rule: nothing is claimed that its 
 | [`linkedin`](plugins/cvkit/skills/linkedin/) | Audits and rewrites LinkedIn sections within their limits, drafts posts and messages, and recommends settings, all from the same profile. |
 | [`footprint`](plugins/cvkit/skills/footprint/) | Finds what is public under your own handles, ranks what to clean up and checks that it stayed clean. Passive, own identities only, results never leave your workspace. |
 
-Shared by the first three: the candidate profile schema with skill depth levels, the humanization checklist, a privacy check that blocks commits containing your contact details, and `--public` builds that drop the phone number from anything that goes online.
+Shared by the first three: the candidate profile schema with skill depth levels, the humanization checklist, a privacy check that blocks commits containing your contact details, and `--public` builds that drop the phone number from the generic CVs that go online, while the ones sent to a company keep it.
 
 ## Install
 

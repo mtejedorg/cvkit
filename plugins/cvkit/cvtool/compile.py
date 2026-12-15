@@ -2,8 +2,9 @@
 
 Pages are real A4 pages with print margins; CSS break rules keep a role title
 with its first bullets. `public=True` strips every `<span class="private">`
-(the phone number, by convention) so one Markdown source yields both the PDF
-you send to a recruiter and the one you can put on a website.
+(the phone number, by convention): the same Markdown builds the PDF you send to
+a recruiter or, with `public=True`, the one a website offers. Either way a folder
+gets one PDF per Markdown, under the same name.
 """
 
 from __future__ import annotations
@@ -238,9 +239,9 @@ def compile_folder(
     for md_path in sorted(folder.glob("*.md")):
         if is_record(md_path.name):
             continue
-        suffix = "_public.pdf" if public else ".pdf"
-        pdf_path = md_path.with_name(md_path.stem + suffix)
-        if not force and pdf_path.exists() and pdf_path.stat().st_mtime >= md_path.stat().st_mtime:
+        pdf_path = md_path.with_suffix(".pdf")
+        # A public build always recompiles: an up-to-date PDF may still carry the phone.
+        if not force and not public and pdf_path.exists() and pdf_path.stat().st_mtime >= md_path.stat().st_mtime:
             continue
         compile_markdown(md_path, pdf_path, public=public, lang=lang, edge_path=edge_path)
         outputs.append(pdf_path)

@@ -17,7 +17,7 @@ An earlier version rendered each document on one tall page and cropped it to its
 ## 3. Privacy model
 
 - The workspace (profile, applications, logs) lives outside the public repo by default, located through `CV_WORKSPACE` or a gitignored config file.
-- The phone number appears only inside `<span class="private">`; the `--public` build removes it, so the same Markdown yields the PDF a recruiter gets and the PDF a website can serve.
+- The phone number appears only inside `<span class="private">`; the `--public` build removes it. Each document is built once: generic CVs for a website with `--public`, a company's CV without it.
 - `privacy_check.py` scans tracked files for the user's patterns and runs as a pre-commit hook. Gitignore is one lock; the check is the second.
 - Examples in the repo are fictional and labelled as such.
 

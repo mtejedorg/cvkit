@@ -6,7 +6,7 @@ Claude Code skills with one rule: nothing is claimed that its source does not ba
 
 | Task | Follow |
 |---|---|
-| Any CV, cover-letter or job-application task | **[cv-builder/SKILL.md](plugins/cvkit/skills/cv-builder/SKILL.md)**: workspace resolution, JD analysis with a question for every gap, fit check and saved `JD.md`, positioning profile and proof points, drafting within a length budget, humanization, fresh-context review, format and truth gates with an evidence score, A4 PDFs with phone-less public variants, write-back to the profile and the applications log, outcomes. |
+| Any CV, cover-letter or job-application task | **[cv-builder/SKILL.md](plugins/cvkit/skills/cv-builder/SKILL.md)**: workspace resolution, JD analysis with a question for every gap, fit check and saved `JD.md`, positioning profile and proof points, drafting within a length budget, humanization, fresh-context review, format and truth gates with an evidence score, A4 PDFs, one per document (generic ones without the phone, company ones with it), write-back to the profile and the applications log, outcomes. |
 | A portfolio site, a project page for a repo, GitHub Pages, a project card or preview | **[portfolio/SKILL.md](plugins/cvkit/skills/portfolio/SKILL.md)**: hub and project roles, the `portfolio.json` contract, captures, Pages workflow, discovery through the git remote and `gh`. |
 | Anything LinkedIn: headline, About, experience, skills, posts, recruiter replies, settings, job alerts | **[linkedin/SKILL.md](plugins/cvkit/skills/linkedin/SKILL.md)**: audit against the profile, paste-ready sections within limits, posts and messages, a record of what is live. |
 | What is public about you or one of your handles, cleaning up old accounts, checking an alias | **[footprint/SKILL.md](plugins/cvkit/skills/footprint/SKILL.md)**: handle scan, deeper research, ranked actions, re-check. |
@@ -72,7 +72,7 @@ cvkit/
 │   ├── evals/<skill>/<case>/         # test cases for `claude plugin eval`
 │   ├── cvtool/                       # toolchain: workspace, compile, verify, lint, score, privacy
 │   ├── templates/                    # A4 HTML/CSS template, profile, JD and log templates, personas, privacy patterns example
-│   ├── compile_all_pdfs.py           # CLI: Markdown -> A4 PDF (+ --public)
+│   ├── compile_all_pdfs.py           # CLI: Markdown -> A4 PDF (--public drops the phone)
 │   ├── verify_pdf.py                 # CLI: page caps, text layer, order, forbidden text
 │   ├── lint_cv.py                    # CLI: length budget and wording rules on the Markdown
 │   ├── score_cv.py                   # CLI: 0–100 score computed from JD.md and the CV
@@ -102,11 +102,11 @@ From a clone, as below. From the installed plugin the skills run the same script
 
 ```bash
 python compile_all_pdfs.py "<Folder>"                 # all .md in <workspace>/_generated/<Folder>/
-python compile_all_pdfs.py "<Folder>" --public        # writes only the *_public.pdf files, without the phone number
+python compile_all_pdfs.py "<Folder>" --public        # same PDFs without the phone number: for the Generic* folders a website offers
 python compile_all_pdfs.py "<Folder>" --lang es       # document language (HTML lang and PDF tag), default en
 python verify_pdf.py "<pdf>" --max-pages 2 --contains "<name>" --contains "<email>" \
   --order "Professional Summary" --order "Professional Experience" --order "Core Competencies" --order "Education"
-python verify_pdf.py "<pdf>_public.pdf" --forbids "<phone digits>"
+python verify_pdf.py "<generic pdf>" --forbids "<phone digits>"
 python lint_cv.py "<Folder>"                          # summary 50–70 words, ≤ 7 bullets of ≤ 35 words, letter ≤ 380 words, banned phrases
 python score_cv.py "<Folder>"                         # evidence, placement, content and keywords from JD.md and the CV
 ```
@@ -121,7 +121,7 @@ The CV header must follow the HTML convention in [01-structure-and-style.md](plu
 - **Humanized, not detector-evasion.** The humanization pass rewrites for natural tone while preserving every fact. No translation chains.
 - **Fresh-context review.** A subagent with no memory of the drafting critiques the result.
 - **Verified PDFs.** Page caps, clean text layer, section order and contact details are checked by script, then by eye.
-- **Private by construction.** Workspace outside the repo, privacy check on every commit, public builds without the phone.
+- **Private by construction.** Workspace outside the repo, privacy check on every commit, generic CVs for the web built without the phone.
 
 ## Reviewer personas
 

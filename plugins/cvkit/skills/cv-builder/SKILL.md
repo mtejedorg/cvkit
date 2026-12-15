@@ -1,7 +1,7 @@
 ---
 name: cv-builder
 description: >-
-  Tailor a CV, cover letter and project portfolio to a specific job posting, using the candidate profile as the only source of truth, then check fit, review, score, compile verified A4 PDFs and record the application. Use this for anything about applying to a job: a posting URL or pasted text, "apply to this", "is this role a fit", a resume or CV rewrite, a cover letter, a generic CV, a phone-less public CV, an ATS or fit score, interview prep for an application, or updating what happened to applications already sent. Trigger even when the user only pastes a job description without asking for anything.
+  Tailor a CV, cover letter and project portfolio to a specific job posting, using the candidate profile as the only source of truth, then check fit, review, score, compile verified A4 PDFs and record the application. Use this for anything about applying to a job: a posting URL or pasted text, "apply to this", "is this role a fit", a resume or CV rewrite, a cover letter, a generic CV, a CV for a website, an ATS or fit score, interview prep for an application, or updating what happened to applications already sent. Trigger even when the user only pastes a job description without asking for anything.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Task, AskUserQuestion
 ---
 
@@ -46,7 +46,7 @@ The scripts find the workspace themselves (see Phase 0), so they run from any di
 |---|---|
 | [01-structure-and-style.md](01-structure-and-style.md) | Section order, header convention, length budget, proof-point placement, bullet formula, photo rules, writing style, portfolio rules |
 | [02-humanization-checklist.md](02-humanization-checklist.md) | The humanization pass: AI-tell checklist and the no-fact-drift constraint |
-| [03-pdf-compilation-and-verification.md](03-pdf-compilation-and-verification.md) | A4 compilation, the public variant, verification commands, the ATS rubric |
+| [03-pdf-compilation-and-verification.md](03-pdf-compilation-and-verification.md) | A4 compilation, generic (no phone) versus company builds, verification commands, the ATS rubric |
 | [04-drafter-reviewer-workflow.md](04-drafter-reviewer-workflow.md) | The fresh-context reviewer subagent |
 | [05-profile-schema.md](05-profile-schema.md) | Profile sections, skill depth levels, what counts as a gap |
 | [06-persona-review.md](06-persona-review.md) | Reviewer personas: file format, where they live (generic in `<cvkit>/templates/personas/`, yours in the private workspace), which join a CV panel versus a public-page panel, how the panel runs, how to create one |
@@ -97,8 +97,8 @@ Re-read against `02-humanization-checklist.md`. Style only: no fact, number, dat
 Run the two pass/fail gates (format, truth; `lint_cv.py` must be clean for the format gate), then `python <cvkit>/score_cv.py "<Folder>"`, which computes evidence coverage, placement, content and keywords from `JD.md` and the CV per the rubric in `03-pdf-compilation-and-verification.md`. Record the number it prints, never an estimate; if it reports a part as not computed, add the missing `cv:`, `term:` or `Proof points:` data to `JD.md` and run it again. A claim the profile does not back fails the truth gate: go back to Phase 1 and ask instead of deleting it quietly. Report gates, score, breakdown and the fit verdict from Phase 1 together.
 
 ### Phase 6 — Compile and verify
-1. `python <cvkit>/compile_all_pdfs.py "<Folder>"` (A4 pages). Add `--lang <tag>` when the output language is not English (e.g. `--lang es`). For a phone-less variant run it again with `--public`, which writes only the `*_public.pdf` files.
-2. `python <cvkit>/verify_pdf.py` on each PDF with the page caps and the `--order` headings from `03-…`; for a public PDF add `--forbids "<phone>"`.
+1. `python <cvkit>/compile_all_pdfs.py "<Folder>"` (A4 pages). Add `--lang <tag>` when the output language is not English (e.g. `--lang es`). Each document is built once: add `--public` for a `Generic*` folder, which drops the phone; a company folder is built without it and keeps the phone.
+2. `python <cvkit>/verify_pdf.py` on each PDF with the page caps and the `--order` headings from `03-…`; for a generic PDF add `--forbids "<phone>"`.
 3. Read the PDF and check it by eye against the visual checklist. `JD.md` is never compiled: it holds the fit check, and a stray `JD.pdf` in an application folder could be sent by mistake. Iterate on the Markdown, never on the PDF.
 
 ### Phase 7 — State update (the profile learns)
@@ -108,7 +108,7 @@ Every answer the user gave in this run goes into the profile, in their words:
 3. Nothing is inferred or upgraded. Show the exact lines added or changed.
 4. Append one row to `<workspace>/_private/applications_log.md` (columns in `<cvkit>/templates/applications_log_template.md`): date, folder, role, positioning, channel, fit verdict, score, sent date, outcome, nuances (gaps asked and the answers). Score and fit come from Phases 1 and 5. `sent` stays blank and `outcome` is `draft` until the user says the application went out; never guess either. A posting the user declines at the fit check gets outcome `skipped` (the folder holds only `JD.md`).
 5. Runs this even after partial commands (a score-only check that asked a question).
-6. **Keep the generic variants current.** The `Generic*` folders are the base of every tailored run, so they must not lag the profile. Whenever a fact, correction, claim, `## Not claimable` entry or preference is written to the profile, or the user says something new about themselves in any turn, name which generic variants it touches, update their CV and letter Markdown, run `lint_cv.py`, delete the old PDFs, then compile (normal and `--public`) and verify with a phrase only the new text contains, so a stale PDF cannot pass. Also review every variant against the profile when a positioning rule or a leading proof point changes, and after any batch of new profile facts, looking for retired claims, missing flagship projects (Xtadium, the team of eight, the keynote), a missing portfolio link and wording the profile now forbids. Show the changed lines (the approval model applies) and end the run with `generics updated: <list>` or `no generic affected`.
+6. **Keep the generic variants current.** The `Generic*` folders are the base of every tailored run, so they must not lag the profile. Whenever a fact, correction, claim, `## Not claimable` entry or preference is written to the profile, or the user says something new about themselves in any turn, name which generic variants it touches, update their CV and letter Markdown, run `lint_cv.py`, delete the old PDFs, then compile with `--public` and verify with a phrase only the new text contains, so a stale PDF cannot pass. Also review every variant against the profile when a positioning rule or a leading proof point changes, and after any batch of new profile facts, looking for retired claims, missing flagship projects (Xtadium, the team of eight, the keynote), a missing portfolio link and wording the profile now forbids. Show the changed lines (the approval model applies) and end the run with `generics updated: <list>` or `no generic affected`.
 
 ### Phase 8 — Interview prep (optional)
 On request: STAR-method prep from `## STAR stories` (say which are still `draft`), the JD and the final documents.
@@ -127,14 +127,14 @@ The profile's `## Preferences` may tighten this (`approval: explicit` means even
 
 ## Privacy rules
 
-- The phone number is written only inside `<span class="private">` in document headers. The `--public` build removes it; use that build for anything that goes on a website.
+- The phone number is written only inside `<span class="private">` in document headers. The `--public` build removes it: the `Generic*` folders are built that way, because a website offers them; a company's folder is built without it.
 - Never paste profile content into a file outside `<workspace>/_private/` or `<workspace>/_generated/`.
 - `python <cvkit>/privacy_check.py` must pass before any commit in a clone of the cvkit repo.
 
 ## Quick commands
 
 - "Tailor my CV for `<JD or URL>`" → Phases 0–7.
-- "Regenerate my generic CV" → Phases 0, 2–6 with the `### General` positioning profile into `_generated/Generic/`, compiled both normally and with `--public`.
+- "Regenerate my generic CV" → Phases 0, 2–6 with the `### General` positioning profile into `_generated/Generic/`, compiled with `--public`.
 - "Regenerate my generic CVs" (plural) → the same for every positioning profile, one folder each (`_generated/Generic_<Family>/`), then the persona panel with all personas on the General one.
 - "Lint `<Folder>`" → `python <cvkit>/lint_cv.py "<Folder>"`, then fix what it reports.
 - "What's the fit and score for `<company>`'s posting?" → Phases 0, 1 and 5 (plus 7 if a question was asked).
