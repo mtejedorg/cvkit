@@ -26,7 +26,7 @@
   hook (`git config core.hooksPath .githooks`); before any push run
   `python privacy_check.py --history`.
 - The CV header keeps the phone inside `<span class="private">` (cv-builder
-  `01-structure-and-style.md`, section G), which `--public` removes.
+  `01-structure-and-style.md`, section G), which `--public` removes (generic folders only; company folders keep the phone).
 - SKILL.md frontmatter must parse as YAML (quote a description that contains `: `); covered by
   `tests/test_skill_frontmatter.py`.
 - An installed plugin is a copy of `plugins/cvkit/` alone: anything a skill or script needs at

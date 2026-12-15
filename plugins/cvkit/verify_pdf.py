@@ -6,8 +6,8 @@ Example (CV):
         --contains "Jane Doe" --contains jane.doe@example.com \
         --order "Professional Summary" --order "Professional Experience" --order "Education"
 
-Example (public variant, phone must be absent):
-    python verify_pdf.py "_generated/Generic/CV_Jane_Doe_public.pdf" --max-pages 2 --forbids "555 010"
+Example (generic CV built with --public, phone must be absent):
+    python verify_pdf.py "_generated/Generic/CV_Jane_Doe.pdf" --max-pages 2 --forbids "555 010"
 """
 
 from __future__ import annotations

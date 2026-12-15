@@ -10,7 +10,7 @@ Limits change without notice; the numbers below are the commonly documented ones
 | Experience entry: description | 2,000 characters | Card, collapsed | Context line, then three to six lines mirroring the CV's leading bullets for that role. LinkedIn renders no bullets; use line breaks and a leading "•" or "–". |
 | Experience: skills per role | 5 pinned | Card | The five skills with `production` depth that the role proves. |
 | Skills | 50 listed (the platform may allow more; check), 3 shown as "Top skills" | Skills section, search | Every `production` and `working` skill from the profile that a recruiter would search; nothing at `academic`, `evaluated` or `supervised` depth. Top three = the flagship skills of the General positioning profile. |
-| Featured | A few items | Below About | The public generic CV (`_public.pdf` only), the portfolio hub, one or two project sites with real previews, a post that did well. |
+| Featured | A few items | Below About | A generic CV (built with `--public`, so without the phone), the portfolio hub, one or two project sites with real previews, a post that did well. |
 | Projects | Title 255, description 2,000 | Lower on the profile | Own projects from `## Projects` with status "in development" or "released"; link to the project site. |
 | Education | Degree 100, field 100 | Lower | Both degrees from `## Education`, English names, dates as recorded. |
 | Licenses, publications | — | Lower | Only what the profile lists; the profile's `## Not claimable` rules out talks and papers that do not exist. |

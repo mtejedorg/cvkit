@@ -8,7 +8,8 @@ Usage:
 Folders live in <workspace>/_generated/. The workspace is resolved from
 CV_WORKSPACE, the current directory when it holds _private/, or a clone's
 cvkit.config.json and root (see cvtool/workspace.py).
---public writes <name>_public.pdf with every <span class="private"> removed.
+--public writes the same <name>.pdf with every <span class="private"> removed (the phone):
+one PDF per Markdown either way. Use it for the CVs a website offers.
 --lang sets the document language (HTML lang and the PDF's language tag), default en.
 """
 
@@ -26,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("folder", nargs="?", help='application folder name, e.g. "Acme_Corp" (or _generated/Acme_Corp)')
     parser.add_argument("--force", action="store_true", help="recompile even if the PDF is newer than the Markdown")
-    parser.add_argument("--public", action="store_true", help="write *_public.pdf without private spans (phone)")
+    parser.add_argument("--public", action="store_true", help="build the PDFs without private spans (phone), for a website")
     parser.add_argument("--lang", default="en", help="document language as a BCP 47 tag, e.g. en, es, de (default en)")
     args = parser.parse_args(argv)
 

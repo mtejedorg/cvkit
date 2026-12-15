@@ -211,7 +211,19 @@ def test_missing_photo_does_not_fail_compile(tmp_path: Path):
 
 @needs_edge
 def test_public_pdf_has_no_phone(tmp_path: Path):
-    pdf = compile_markdown(SHORT_LETTER, tmp_path / "letter_public.pdf", public=True)
+    pdf = compile_markdown(SHORT_LETTER, tmp_path / "letter.pdf", public=True)
     text = fitz.open(pdf)[0].get_text()
     assert "010-0142" not in text
     assert "alex.rivera@example.com" in text
+
+
+def test_compile_folder_writes_one_pdf_per_markdown_in_both_modes(tmp_path: Path, monkeypatch):
+    import cvtool.compile as compile_module
+    calls = []
+    monkeypatch.setattr(compile_module, "compile_markdown",
+                        lambda md, pdf, **kw: (calls.append((pdf.name, kw["public"])), pdf.write_bytes(b"%PDF"))[1])
+    (tmp_path / "CV_Alex_Rivera.md").write_text("# CV", encoding="utf-8")
+    compile_module.compile_folder(tmp_path, edge_path="edge")
+    compile_module.compile_folder(tmp_path, public=True, edge_path="edge")
+    assert calls == [("CV_Alex_Rivera.pdf", False), ("CV_Alex_Rivera.pdf", True)]
+    assert sorted(p.name for p in tmp_path.glob("*.pdf")) == ["CV_Alex_Rivera.pdf"]

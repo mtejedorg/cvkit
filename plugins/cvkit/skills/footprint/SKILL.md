@@ -37,12 +37,19 @@ Government ID numbers (DNI, passport, social security) are never asked for, stor
 `<skill>` is this skill's folder: `${CLAUDE_SKILL_DIR}`. If that shows the variable name instead of a path, use the folder this `SKILL.md` was loaded from.
 
 - **real**: `python <skill>/scripts/footprint.py links identity.json --out links.html`, then send the user that file. They open the searches in their own browser; read the results pages they leave open (Claude in Chrome), or what they paste, and follow result links that carry none of their data. Report each hit as: where, which datum it exposes, how to remove it. Ask them to check breaches and the ID number on the listed sites and to tell you what came up.
+- **phone**: the question "is my number public, and tied to my name?". Run `real` with only the phone (and the name, for the paired searches) in `identity.json`. The page gives the number in every common spelling, the number with the name, and the number inside PDFs. Then go through the in-app checks the page lists, which no search reaches: caller-ID apps (Truecaller, GetContact, Sync.me) show the name other people's address books give the number; Bizum, WhatsApp, Telegram and Signal show a name or photo to anyone who has it; social networks may let people find the profile by number. Check the user's own documents locally (sent CVs and letters, `privacy_check.py --history` on public repos), since searching files on disk sends nothing. Suggest adding the number to Google's "Results about you" so new hits raise an alert. Have I Been Pwned no longer searches phone numbers on its website (only through its paid API), so say so instead of sending the user there for a phone.
 - **scan `<handle>`**: `python <skill>/scripts/footprint.py scan <handle> --out <file>`. Cheap and repeatable. `unknown` means unchecked: look at it by hand or say so. Confirm with the user which `found` accounts are theirs; a matching name is not proof.
 - **all** (default): gather the identity, then `real`, `scan` for each handle, and `review`.
 - **deep `<handle>`**: after a scan, send up to three research subagents, each with the boundaries above in its brief: games and streaming; code, video and social; third-party mentions and other meanings of the word. For a single account, read it yourself instead.
 - **review**: write `<handle>.md`, ranked by what matters for the user's goal. Look for: a real name, face, birthday or location tied to the handle; old aliases and avatars; playlists, favourites, likes and old videos, whose titles are public too; dead profiles that still show data; and whether the handle is free where they want it.
 - **actions**: in `<handle>.md`, one line each: `- [ ] account | change | why | link`. Offer the ones that protect most first. The user ticks them off or says which to drop.
 - **check `<handle>`**: scan again, `footprint.py diff` against the last scan, open the pages behind ticked actions, and report what changed, what was done and what is still visible.
+
+## Reading the results
+
+- A hit is real only when the page itself shows the datum; a search snippet alone is "probable". Open the page, or ask the user to.
+- Separate where the user published the datum (their CV, their LinkedIn contact info) from where someone else did (a directory, a caller-ID app, a leak): the first they can remove themselves, the second needs an opt-out or an erasure request (AEPD links on the page).
+- "Nothing found" covers only what was searched. List what was not checked.
 
 ## Report
 
