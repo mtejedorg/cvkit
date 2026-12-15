@@ -2,9 +2,8 @@
 
 ## Orient
 - `CLAUDE.md`: skills table, setup, repository structure, compile and verify commands, design philosophy.
-- One project in three repos: cvkit (this repo, public: skills and toolchain), career-personal
-  (private workspace: profile, applications, generated packages, portfolio source) and
-  mtejedorg.github.io (public: live portfolio hub; a push publishes).
+- This repo is the public skills and toolchain part of a larger project; the user's data lives
+  in a private workspace outside it (`CV_WORKSPACE` or `cvkit.config.json`).
 - Skills: `.claude/skills/{cv-builder,portfolio,linkedin,footprint}/SKILL.md`; cv-builder rule
   files `01`…`06` in the same folder. Toolchain: `cvtool/`; CLIs at the repo root.
 - Design notes: `docs/superpowers/specs/`.
@@ -25,8 +24,8 @@
   `01-structure-and-style.md`, section G), which `--public` removes.
 - SKILL.md frontmatter must parse as YAML (quote a description that contains `: `); covered by
   `tests/test_skill_frontmatter.py`.
-- Skill copies installed in the workspace (`career-personal/.claude/skills/`) are synced from
-  this repo, never edited there first.
+- Skill copies installed in the workspace (`<workspace>/.claude/skills/`) are synced from this
+  repo, never edited there first.
 - Tests: `python -m pytest -q` must pass.
 
 ## Wrap-up

@@ -135,7 +135,5 @@ Each skill has test cases under `evals/<case>/` (a prompt, an expected outcome, 
 - Test command: python -m pytest -q
 - Last housekeeping: 2f27a80 (2026-12-04)
 
-One project in three repos (cvkit, career-personal, mtejedorg.github.io): they share the MemPalace
-wing `cvkit` (the old wings `career` and `career_personal` were merged into it on 2026-12-15) and
-the backlog project `career_personal`, where each repo is a component (`cvkit`,
-`career-personal`, `portfolio-site`).
+This repo is the public skills and tools part of a larger project. Its MemPalace wing and
+backlog project are shared with the other parts; this repo is the backlog component `cvkit`.
