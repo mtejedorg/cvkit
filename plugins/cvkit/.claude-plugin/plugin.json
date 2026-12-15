@@ -1,5 +1,6 @@
 {
   "name": "cvkit",
+  "version": "1.0.0",
   "description": "Career tooling skills where nothing is claimed that its source does not back: tailor a CV and cover letter to a posting, build a portfolio site, keep LinkedIn consistent, review your digital footprint. Ships the toolchain the skills run (Markdown to verified A4 PDFs, lint, score, privacy check).",
   "author": {
     "name": "mtejedorg",
@@ -8,5 +9,12 @@
   "homepage": "https://mtejedorg.github.io/cvkit/",
   "repository": "https://github.com/mtejedorg/cvkit",
   "license": "MIT",
-  "keywords": ["cv", "resume", "cover-letter", "portfolio", "linkedin", "job-search"]
+  "keywords": [
+    "cv",
+    "resume",
+    "cover-letter",
+    "portfolio",
+    "linkedin",
+    "job-search"
+  ]
 }

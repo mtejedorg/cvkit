@@ -33,9 +33,10 @@
   run time lives inside that folder, and no code or text is kept in two places. Skills name the
   plugin folder `<cvkit>` (`${CLAUDE_PLUGIN_ROOT}`) and their own folder `<skill>`
   (`${CLAUDE_SKILL_DIR}`); `tests/test_plugin_layout.py` checks every `<cvkit>/…` path exists.
-- No top-level `bin/` in the plugin (claude.ai and Cowork refuse to install one) and no
-  `version` in `plugin.json` (users follow commits; a pinned version would hold them on a stale
-  copy until it is bumped).
+- No top-level `bin/` in the plugin (claude.ai and Cowork refuse to install one).
+- `plugin.json` carries a semver `version`. Installed copies update only when it changes, so
+  bump it in every change under `plugins/cvkit/` that users should get (patch: fixes and
+  wording; minor: new behaviour or files; major: a profile or workspace contract change).
 - The workspace gets the skills by installing the plugin, not by copying skill folders.
 - Tests: `python -m pytest -q` must pass; `claude plugin validate .` and
   `claude plugin validate plugins/cvkit` must pass.

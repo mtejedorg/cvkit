@@ -21,7 +21,7 @@ Claude Code skills with one rule: nothing is claimed that its source does not ba
    pip install PyMuPDF markdown Pillow
    ```
 
-   PDF rendering uses Microsoft Edge (headless). The script finds it at the standard Windows, macOS and Linux paths, or set `EDGE_PATH`. The plugin follows the repo's commits: `claude plugin update cvkit@mtejedorg-cvkit` brings the latest.
+   PDF rendering uses Microsoft Edge (headless). The script finds it at the standard Windows, macOS and Linux paths, or set `EDGE_PATH`. The plugin is versioned (`version` in `plugins/cvkit/.claude-plugin/plugin.json`): `claude plugin update cvkit@mtejedorg-cvkit` brings a new release, and a change under `plugins/cvkit/` reaches installed copies only once that version is bumped.
 
    *Working on the skills themselves?* Fork or clone the repo instead and start Claude Code with `claude --plugin-dir ./plugins/cvkit`, which loads the skills from your checkout. A fork is its own marketplace: `claude plugin marketplace add <you>/cvkit`.
 
