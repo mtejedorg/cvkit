@@ -1,0 +1,18 @@
+{
+  "name": "mtejedorg-cvkit",
+  "owner": {
+    "name": "mtejedorg",
+    "url": "https://github.com/mtejedorg"
+  },
+  "metadata": {
+    "description": "Career tooling skills for Claude Code where nothing is claimed that its source does not back."
+  },
+  "plugins": [
+    {
+      "name": "cvkit",
+      "source": "./plugins/cvkit",
+      "description": "Four skills (cv-builder, portfolio, linkedin, footprint) with the CV toolchain they run: Markdown to verified A4 PDFs, lint, score and a privacy check.",
+      "category": "productivity"
+    }
+  ]
+}
