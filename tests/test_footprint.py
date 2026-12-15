@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent.parent / ".claude/skills/footprint/scripts/footprint.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "plugins/cvkit/skills/footprint/scripts/footprint.py"
 spec = importlib.util.spec_from_file_location("footprint", SCRIPT)
 footprint = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(footprint)

@@ -1,6 +1,6 @@
 # `/portfolio` skill design (2026-10-26)
 
-A second skill in this repo, `.claude/skills/portfolio/`, that builds a personal portfolio hub and the project sites it links to. Not built yet; this note fixes the decisions.
+A second skill in this repo, `plugins/cvkit/skills/portfolio/`, that builds a personal portfolio hub and the project sites it links to. Not built yet; this note fixes the decisions.
 
 ## Roles, detected from files
 
