@@ -131,6 +131,11 @@ Each skill has test cases under `evals/<case>/` (a prompt, an expected outcome, 
 ## Housekeeping
 - MemPalace: enabled, wing `cvkit`
 - graphify: enabled
-- Backlog: enabled, `<workspace>/BACKLOG.md`
+- Backlog: enabled, remote `career_personal` (default branch `main`)
 - Test command: python -m pytest -q
 - Last housekeeping: 2f27a80 (2026-12-04)
+
+One project in three repos (cvkit, career-personal, mtejedorg.github.io): they share the MemPalace
+wing `cvkit` (the old wings `career` and `career_personal` were merged into it on 2026-12-15) and
+the backlog project `career_personal`, where each repo is a component (`cvkit`,
+`career-personal`, `portfolio-site`).

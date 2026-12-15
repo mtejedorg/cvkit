@@ -19,3 +19,6 @@ __pycache__/
 # Personal Claude Code rules for this clone
 /CLAUDE.local.md
 graphify-out/
+
+# Backlog changes waiting for the remote store (backlog skill)
+.backlog-pending.jsonl
