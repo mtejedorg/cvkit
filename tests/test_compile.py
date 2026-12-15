@@ -4,7 +4,15 @@ import fitz
 import pytest
 
 from cvtool import compile as compile_mod
-from cvtool.compile import build_html, compile_markdown, find_edge
+from cvtool.compile import (
+    FONTS_DIR,
+    build_html,
+    compile_markdown,
+    document_author,
+    document_title,
+    find_edge,
+    set_pdf_metadata,
+)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 LONG_CV = FIXTURES / "long_cv.md"
@@ -75,7 +83,7 @@ def test_build_html_public_strips_private_spans_and_separators():
     assert "010-0142" not in html
     assert "class=\"private\"" not in html
     assert "· ·" not in html
-    assert "alex.rivera@example.com</a> · <a href=\"https://linkedin.com/in/alexrivera\">" in html
+    assert "alex.rivera@example.com</a> ·&nbsp;<a href=\"https://linkedin.com/in/alexrivera\">" in html
 
 
 def test_build_html_wraps_role_lines_in_cv_role_rows():
@@ -95,6 +103,73 @@ def test_label_rows_before_a_role_line_are_not_swallowed():
     assert "<p><strong>Languages:</strong> Go, Python</p>" in html
     assert "<p><strong>Tools:</strong> Git</p>" in html
     assert '<span class="cv-role-dates">2011 – 2015, Austin, TX</span>' in html
+
+
+def test_build_html_sets_language_and_title():
+    html = build_html("# Alex Rivera\n", lang="es", title="CV Alex Rivera")
+    assert '<html lang="es">' in html
+    assert "<title>CV Alex Rivera</title>" in html
+    assert '<html lang="en">' in build_html("# Alex Rivera\n")
+
+
+def test_build_html_uses_the_shipped_fonts_and_no_web_fonts():
+    html = build_html("# Alex Rivera\n")
+    assert "fonts.googleapis.com" not in html and "fonts.gstatic.com" not in html
+    for weight in ("Regular", "SemiBold", "Bold"):
+        assert (FONTS_DIR / f"Inter-{weight}.woff2").is_file()
+        assert f"{FONTS_DIR.resolve().as_uri()}/Inter-{weight}.woff2" in html
+    assert (FONTS_DIR / "OFL.txt").is_file()
+
+
+def test_contact_separators_stay_with_the_next_item():
+    md = '<p class="cv-contact">Austin, TX · alex.rivera@example.com · <span class="private">+1 (555) 010-0142 · </span>github.com/alexrivera</p>'
+    html = build_html(md)
+    contact = html[html.index('<p class="cv-contact">') :]
+    contact = contact[: contact.index("</p>")]
+    assert " · " not in contact and "· " not in contact
+    assert contact.count(" ·&nbsp;") == 3
+    public = build_html(md, public=True)
+    assert "Austin, TX ·&nbsp;<a href=\"mailto:" in public and "010-0142" not in public
+
+
+def test_separators_outside_the_contact_line_are_untouched():
+    html = build_html("**Languages:** Go · Python · SQL\n")
+    assert "Go · Python · SQL" in html
+
+
+def test_document_title_and_author():
+    assert document_title(Path("CV_Alex_Rivera.md")) == "CV Alex Rivera"
+    assert document_title(Path("Cover_Letter_Alex_Rivera.md")) == "Cover Letter Alex Rivera"
+    assert document_author(build_html(LONG_CV.read_text(encoding="utf-8"))) == "Alex Rivera"
+    assert document_author("<p>no heading</p>") == ""
+
+
+def test_set_pdf_metadata_writes_title_and_author(tmp_path: Path):
+    pdf = tmp_path / "doc.pdf"
+    with fitz.open() as doc:
+        doc.new_page()
+        doc.set_metadata({"title": "doc.html"})
+        doc.save(pdf)
+    set_pdf_metadata(pdf, title="CV Alex Rivera", author="Alex Rivera")
+    with fitz.open(pdf) as doc:
+        assert doc.metadata["title"] == "CV Alex Rivera"
+        assert doc.metadata["author"] == "Alex Rivera"
+        assert doc.page_count == 1
+    assert [p.name for p in tmp_path.iterdir()] == ["doc.pdf"]
+
+
+@needs_edge
+def test_pdf_has_metadata_language_and_embedded_fonts(tmp_path: Path):
+    md = tmp_path / "CV_Alex_Rivera.md"
+    md.write_text(LONG_CV.read_text(encoding="utf-8"), encoding="utf-8")
+    pdf = compile_markdown(md, tmp_path / "CV_Alex_Rivera.pdf", lang="es")
+    with fitz.open(pdf) as doc:
+        assert doc.metadata["title"] == "CV Alex Rivera"
+        assert doc.metadata["author"] == "Alex Rivera"
+        assert doc.xref_get_key(doc.pdf_catalog(), "Lang") == ("string", "es")
+        fonts = {f[2]: f[3] for f in doc.get_page_fonts(0)}
+        assert "Type3" not in fonts, fonts
+        assert any("Inter" in name for name in fonts.values()), fonts
 
 
 @needs_edge

@@ -8,6 +8,7 @@ you send to a recruiter and the one you can put on a website.
 
 from __future__ import annotations
 
+import html as html_lib
 import os
 import pathlib
 import re
@@ -18,11 +19,13 @@ import tempfile
 import time
 from pathlib import Path
 
+import fitz  # PyMuPDF
 import markdown
 
 TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates"
 HTML_TEMPLATE = TEMPLATES_DIR / "cv_a4.html"
 CSS_TEMPLATE = TEMPLATES_DIR / "cv_a4.css"
+FONTS_DIR = TEMPLATES_DIR / "fonts"
 
 EDGE_CANDIDATES = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -38,6 +41,8 @@ _PRIVATE_SPAN = re.compile(r'<span class="private">.*?</span>', re.DOTALL)
 _ROLE_LINE = re.compile(
     r"<p><strong>(?P<title>[^\n]+?)</strong>(?P<rest>[^<\n]*?)<em>\((?P<dates>[^)\n]+?)\)</em>\s*</p>"
 )
+_CONTACT = re.compile(r'(<p class="cv-contact">)(.*?)(</p>)', re.DOTALL)
+_H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.DOTALL)
 _LOCAL_IMG = re.compile(r'<img[^>]*src="file:///(?P<path>[^"]+)"[^>]*>')
 # Bare emails and web addresses in text become links, so the PDF is clickable without
 # Markdown link syntax. Only common TLDs, so "Node.js" or "e.g." never turn into links.
@@ -106,14 +111,56 @@ def _autolink(html: str) -> str:
     return "".join(parts)
 
 
-def build_html(md_text: str, *, public: bool = False) -> str:
+def _keep_separators_with_next(html: str) -> str:
+    """In the contact line a "·" or "|" stays with the item after it, so a wrapped line
+    never ends with a dangling separator: the space after it becomes non-breaking."""
+
+    def repl(m: re.Match[str]) -> str:
+        return m.group(1) + re.sub(r"\s+([·|])\s+", r" \1&nbsp;", m.group(2)) + m.group(3)
+
+    return _CONTACT.sub(repl, html)
+
+
+def _plain(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def document_title(md_path: Path) -> str:
+    """The PDF title: the file name in plain words, "CV_Alex_Rivera" -> "CV Alex Rivera"."""
+    return re.sub(r"[_\s]+", " ", Path(md_path).stem).strip()
+
+
+def document_author(html: str) -> str:
+    """The PDF author: the name in the document's first <h1>, or "" when there is none."""
+    m = _H1.search(html)
+    return _plain(m.group(1)) if m else ""
+
+
+def build_html(md_text: str, *, public: bool = False, lang: str = "en", title: str = "") -> str:
     body = markdown.markdown(md_text, extensions=["extra", "sane_lists"])
     body = _autolink(_wrap_roles(body))
     if public:
         body = _strip_private(body)
+    body = _keep_separators_with_next(body)
     css = CSS_TEMPLATE.read_text(encoding="utf-8")
     skeleton = HTML_TEMPLATE.read_text(encoding="utf-8")
-    return skeleton.replace("{css}", css).replace("{content}", body)
+    return (
+        skeleton.replace("{lang}", html_lib.escape(lang, quote=True))
+        .replace("{title}", html_lib.escape(title))
+        .replace("{fonts}", FONTS_DIR.resolve().as_uri())
+        .replace("{css}", css)
+        .replace("{content}", body)
+    )
+
+
+def set_pdf_metadata(pdf_path: Path, *, title: str, author: str) -> None:
+    """Write title and author into the PDF; Edge leaves the author empty."""
+    pdf_path = Path(pdf_path)
+    tmp_path = pdf_path.with_name(pdf_path.stem + ".meta.tmp.pdf")
+    with fitz.open(pdf_path) as doc:
+        doc.set_metadata({**doc.metadata, "title": title, "author": author})
+        doc.save(tmp_path, garbage=0, deflate=True)
+    os.replace(tmp_path, pdf_path)
 
 
 def _drop_missing_images(html: str) -> str:
@@ -127,10 +174,13 @@ def _drop_missing_images(html: str) -> str:
     return _LOCAL_IMG.sub(repl, html)
 
 
-def compile_markdown(md_path: Path, pdf_path: Path, *, public: bool = False, edge_path: str | None = None) -> Path:
+def compile_markdown(
+    md_path: Path, pdf_path: Path, *, public: bool = False, lang: str = "en", edge_path: str | None = None
+) -> Path:
     md_path, pdf_path = Path(md_path), Path(pdf_path)
     edge_path = edge_path or find_edge()
-    html = _drop_missing_images(build_html(md_path.read_text(encoding="utf-8"), public=public))
+    title = document_title(md_path)
+    html = _drop_missing_images(build_html(md_path.read_text(encoding="utf-8"), public=public, lang=lang, title=title))
 
     html_path = pdf_path.with_suffix(".html")
     html_path.write_text(html, encoding="utf-8")
@@ -164,6 +214,7 @@ def compile_markdown(md_path: Path, pdf_path: Path, *, public: bool = False, edg
         shutil.rmtree(profile_dir, ignore_errors=True)
     if not pdf_path.exists():
         raise RuntimeError(f"Edge produced no PDF for {md_path}")
+    set_pdf_metadata(pdf_path, title=title, author=document_author(html))
     return pdf_path
 
 
@@ -178,7 +229,9 @@ def is_record(filename: str) -> bool:
     return any(stem == name or stem.startswith((name + "_", name + "-", name + " ")) for name in NOT_DOCUMENTS)
 
 
-def compile_folder(folder: Path, *, force: bool = False, public: bool = False, edge_path: str | None = None) -> list[Path]:
+def compile_folder(
+    folder: Path, *, force: bool = False, public: bool = False, lang: str = "en", edge_path: str | None = None
+) -> list[Path]:
     folder = Path(folder)
     edge_path = edge_path or find_edge()
     outputs: list[Path] = []
@@ -189,7 +242,7 @@ def compile_folder(folder: Path, *, force: bool = False, public: bool = False, e
         pdf_path = md_path.with_name(md_path.stem + suffix)
         if not force and pdf_path.exists() and pdf_path.stat().st_mtime >= md_path.stat().st_mtime:
             continue
-        compile_markdown(md_path, pdf_path, public=public, edge_path=edge_path)
+        compile_markdown(md_path, pdf_path, public=public, lang=lang, edge_path=edge_path)
         outputs.append(pdf_path)
         print(f"Compiled: {pdf_path}")
     return outputs

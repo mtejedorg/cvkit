@@ -103,6 +103,7 @@ From a clone, as below. From the installed plugin the skills run the same script
 ```bash
 python compile_all_pdfs.py "<Folder>"                 # all .md in <workspace>/_generated/<Folder>/
 python compile_all_pdfs.py "<Folder>" --public        # writes only the *_public.pdf files, without the phone number
+python compile_all_pdfs.py "<Folder>" --lang es       # document language (HTML lang and PDF tag), default en
 python verify_pdf.py "<pdf>" --max-pages 2 --contains "<name>" --contains "<email>" \
   --order "Professional Summary" --order "Professional Experience" --order "Core Competencies" --order "Education"
 python verify_pdf.py "<pdf>_public.pdf" --forbids "<phone digits>"
