@@ -152,7 +152,7 @@ The plugin has test cases under `plugins/cvkit/evals/<skill>/<case>/` (a prompt,
 - graphify: enabled
 - Backlog: enabled, remote `career_personal` (default branch `main`)
 - Test command: python -m pytest -q
-- Last housekeeping: 2f27a80 (2026-12-04)
+- Last housekeeping: a712123 (2026-12-15)
 
 This repo is the public skills and tools part of a larger project. Its MemPalace wing and
 backlog project are shared with the other parts; this repo is the backlog component `cvkit`.
