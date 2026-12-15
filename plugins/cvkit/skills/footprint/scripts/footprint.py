@@ -120,17 +120,37 @@ ENGINES = [("Google", "https://www.google.com/search?q="), ("Bing", "https://www
            ("DuckDuckGo", "https://duckduckgo.com/?q=")]
 NAME_SITES = ["linkedin.com", "boe.es", "researchgate.net", "scribd.com", "facebook.com"]
 MANAGE = [("Breaches of an email address (type it there)", "https://haveibeenpwned.com/"),
-          ("Google: results about you, and removal requests", "https://myactivity.google.com/results-about-you"),
+          ("Google: results about you. Add your name, phone and email; it alerts on new hits and files removals",
+           "https://myactivity.google.com/results-about-you"),
+          ("Truecaller: the name others' address books give a number; unlist it (deactivate your account first)",
+           "https://www.truecaller.com/unlisting"),
           ("Official gazette search, for name and ID number (type them there)", "https://www.boe.es/buscar/boe.php"),
+          ("Spanish Robinson list: opt out of advertising calls", "https://www.listarobinson.es/"),
           ("Spanish data protection agency: erasure rights", "https://www.aepd.es/")]
+# Checks no link can make: done in the user's own apps and settings. Shown on the links page.
+PHONE_CHECKS = [
+    "Caller-ID apps (Truecaller, GetContact, Sync.me): look your own number up in the app, or ask someone "
+    "who has it installed. It shows the name and tags other people saved for you.",
+    "Payment and messaging apps show your name to anyone who has the number: Bizum when they send you money, "
+    "WhatsApp, Telegram and Signal through the profile name, photo and About. Check who can see each.",
+    "Social networks: the 'find me by phone number' setting (LinkedIn, Facebook, Instagram, X, TikTok) and "
+    "whether the number is on the profile's contact info.",
+    "Your own documents: every CV, cover letter or form you sent or published with the number, and the "
+    "history of your public repositories (privacy_check.py --history).",
+]
 
 
 def phone_forms(phone: str) -> list[str]:
-    """The ways a number tends to be written."""
+    """The ways a number tends to be written: national, international and grouped by 3 or by 2."""
     digits = re.sub(r"\D", "", phone)
     national = digits[-9:]
-    grouped = f"{national[:3]} {national[3:6]} {national[6:]}"
-    return list(dict.fromkeys([phone.strip(), national, grouped, digits]))
+    prefix = digits[:-9]
+    by3 = f"{national[:3]} {national[3:6]} {national[6:]}"
+    by2 = f"{national[:3]} {national[3:5]} {national[5:7]} {national[7:]}"
+    forms = [phone.strip(), national, by3, by2, by3.replace(" ", "."), by3.replace(" ", "-")]
+    if prefix:
+        forms += [f"+{prefix} {by3}", f"+{prefix}{national}", f"00{prefix}{national}"]
+    return list(dict.fromkeys(forms))
 
 
 def searches(identity: dict) -> list[tuple[str, str]]:
@@ -142,7 +162,12 @@ def searches(identity: dict) -> list[tuple[str, str]]:
         found.append(("Name", f'"{name}" filetype:pdf'))
     found += [("Email", f'"{email}"') for email in identity.get("emails", [])]
     for phone in identity.get("phones", []):
-        found.append(("Phone", " OR ".join(f'"{form}"' for form in phone_forms(phone))))
+        forms = phone_forms(phone)
+        # Engines cut long OR chains, so the spellings go in groups of four.
+        found += [("Phone", " OR ".join(f'"{form}"' for form in forms[i:i + 4])) for i in range(0, len(forms), 4)]
+        for name in identity.get("names", []):
+            found.append(("Phone and name", f'"{name}" ("{forms[0]}" OR "{forms[1]}")'))
+        found.append(("Phone", f'"{forms[1]}" filetype:pdf'))
     for name in identity.get("names", []):
         found += [("Name and handle", f'"{name}" "{handle}"') for handle in identity.get("handles", [])]
     return found
@@ -158,6 +183,9 @@ def links_page(identity: dict) -> str:
             f'<a href="{base}{urllib.parse.quote_plus(query)}" rel="noreferrer" target="_blank">{engine}</a>'
             for engine, base in ENGINES)
         rows.append(f"<p><code>{html.escape(query)}</code><br>{engines}</p>")
+    if identity.get("phones"):
+        rows.append("<h2>Phone: check in your own apps</h2>")
+        rows += [f"<p>{html.escape(check)}</p>" for check in PHONE_CHECKS]
     rows.append("<h2>Check and remove</h2>")
     rows += [f'<p><a href="{url}" rel="noreferrer" target="_blank">{label}</a></p>' for label, url in MANAGE]
     return ('<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer">'
