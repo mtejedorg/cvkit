@@ -1,0 +1,13 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  tests:
+    uses: mtejedorg/claude-skills/.github/workflows/tests.yml@main
+    with:
+      install: pip install PyMuPDF markdown Pillow pytest
+      test: python -m pytest -q
+      browser-env: EDGE_PATH
