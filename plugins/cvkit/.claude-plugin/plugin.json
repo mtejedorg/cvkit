@@ -1,6 +1,6 @@
 {
   "name": "cvkit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Career tooling skills where nothing is claimed that its source does not back: tailor a CV and cover letter to a posting, build a portfolio site, keep LinkedIn consistent, review your digital footprint. Ships the toolchain the skills run (Markdown to verified A4 PDFs, lint, score, privacy check).",
   "author": {
     "name": "mtejedorg",
