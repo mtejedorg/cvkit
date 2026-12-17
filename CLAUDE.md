@@ -135,7 +135,7 @@ The plugin has test cases under `plugins/cvkit/evals/<skill>/<case>/` (a prompt,
 
 - Commit the plugin (skills, toolchain, templates), tests, examples and site freely. Never commit anything from your workspace.
 - `privacy_check.py` runs as the pre-commit hook. Keep your patterns file current.
-- Before every push or publish run `python privacy_check.py --history`: it scans every commit reachable from `HEAD` (diffs, messages, author and committer) and prints the identities it saw, which should all be your noreply address. `--all-refs` also covers other branches and tags.
+- Before every push or publish run `python privacy_check.py --history`: it scans every commit reachable from `HEAD` (diffs, messages, author and committer) and prints the identities it saw, so you can check which address your commits carry (use your noreply address if you want your real email out of public history). `--all-refs` also covers other branches and tags.
 - Fictional examples only (the repo's sample candidate is Alex Rivera at fictional companies). Never use real application folders as examples.
 
 ## Dependencies
@@ -152,7 +152,7 @@ The plugin has test cases under `plugins/cvkit/evals/<skill>/<case>/` (a prompt,
 - graphify: enabled
 - Backlog: enabled, remote `career_personal` (default branch `main`)
 - Test command: python -m pytest -q
-- Last housekeeping: a712123 (2026-12-15)
+- Last housekeeping: 0346eab (2026-12-17)
 
 This repo is the public skills and tools part of a larger project. Its MemPalace wing and
 backlog project are shared with the other parts; this repo is the backlog component `cvkit`.
