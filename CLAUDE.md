@@ -151,6 +151,8 @@ The plugin has test cases under `plugins/cvkit/evals/<skill>/<case>/` (a prompt,
 - MemPalace: enabled, wing `cvkit`
 - graphify: enabled
 - Backlog: enabled, remote `career_personal` (default branch `main`)
+- Docs: enabled, `README.md`, `docs/`, `examples/`, `plugins/`, `site/`, `tests/`
+- Tests CI: enabled (`.github/workflows/tests.yml`)
 - Test command: python -m pytest -q
 - Last housekeeping: a712123 (2026-12-15)
 
